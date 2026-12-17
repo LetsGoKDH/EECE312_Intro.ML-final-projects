@@ -1,0 +1,344 @@
+{
+ "name": "fp4",
+ "seed": 0,
+ "base": {
+  "model": "fast",
+  "epochs": 10,
+  "batch_size": 1000,
+  "num_workers": 0,
+  "widths": [
+   64,
+   256,
+   512
+  ],
+  "logit_scale": 0.1389,
+  "whiten": true,
+  "schedule": "linear_step",
+  "learning_rate": 1.465,
+  "weight_decay": 0.00148,
+  "momentum": 0.85,
+  "bias_lr_scale": 32.0,
+  "label_smoothing": 0.25,
+  "tta": 2,
+  "channels_last": true,
+  "amp": true,
+  "data": "gpu",
+  "lookahead": true,
+  "translate": 2,
+  "depths": [
+   3,
+   3,
+   3
+  ],
+  "first_kernels": [
+   3,
+   3,
+   2
+  ],
+  "global_pool": "maxmean",
+  "bn_momentum": 0.5,
+  "pairs": [
+   [
+    [
+     1,
+     64
+    ],
+    [
+     1,
+     64
+    ]
+   ],
+   [
+    [
+     3,
+     192
+    ],
+    [
+     1,
+     256
+    ]
+   ],
+   [
+    [
+     3,
+     384
+    ],
+    [
+     3,
+     512
+    ]
+   ]
+  ],
+  "color_jitter": [
+   0.1,
+   0.2
+  ],
+  "prefetch": true,
+  "fused": true,
+  "whiten_count": 1000,
+  "whiten_stride": 45,
+  "freeze_early": [
+   0,
+   0.3
+  ],
+  "low_res": [
+   [
+    20,
+    0.15
+   ],
+   [
+    24,
+    0.5
+   ]
+  ],
+  "whiten_eps": 0.01
+ },
+ "runs": [
+  {
+   "name": "ref_s0",
+   "seed": 0,
+   "set": {}
+  },
+  {
+   "name": "reflect_s0",
+   "seed": 0,
+   "set": {
+    "pad_mode": "reflect"
+   }
+  },
+  {
+   "name": "reflect3_s0",
+   "seed": 0,
+   "set": {
+    "pad_mode": "reflect",
+    "translate": 3
+   }
+  },
+  {
+   "name": "ann60_s0",
+   "seed": 0,
+   "set": {
+    "freeze_anneal": [
+     1,
+     0.35,
+     0.6
+    ]
+   }
+  },
+  {
+   "name": "ann75_s0",
+   "seed": 0,
+   "set": {
+    "freeze_anneal": [
+     1,
+     0.5,
+     0.75
+    ]
+   }
+  },
+  {
+   "name": "ann2_75_s0",
+   "seed": 0,
+   "set": {
+    "freeze_anneal": [
+     2,
+     0.5,
+     0.75
+    ]
+   }
+  },
+  {
+   "name": "frz60_s0",
+   "seed": 0,
+   "set": {
+    "freeze_early": [
+     [
+      0,
+      0.3
+     ],
+     [
+      1,
+      0.6
+     ]
+    ]
+   }
+  },
+  {
+   "name": "silu_s0",
+   "seed": 0,
+   "set": {
+    "activation": "silu"
+   }
+  },
+  {
+   "name": "ref_s1",
+   "seed": 1,
+   "set": {}
+  },
+  {
+   "name": "reflect_s1",
+   "seed": 1,
+   "set": {
+    "pad_mode": "reflect"
+   }
+  },
+  {
+   "name": "reflect3_s1",
+   "seed": 1,
+   "set": {
+    "pad_mode": "reflect",
+    "translate": 3
+   }
+  },
+  {
+   "name": "ann60_s1",
+   "seed": 1,
+   "set": {
+    "freeze_anneal": [
+     1,
+     0.35,
+     0.6
+    ]
+   }
+  },
+  {
+   "name": "ann75_s1",
+   "seed": 1,
+   "set": {
+    "freeze_anneal": [
+     1,
+     0.5,
+     0.75
+    ]
+   }
+  },
+  {
+   "name": "ann2_75_s1",
+   "seed": 1,
+   "set": {
+    "freeze_anneal": [
+     2,
+     0.5,
+     0.75
+    ]
+   }
+  },
+  {
+   "name": "frz60_s1",
+   "seed": 1,
+   "set": {
+    "freeze_early": [
+     [
+      0,
+      0.3
+     ],
+     [
+      1,
+      0.6
+     ]
+    ]
+   }
+  },
+  {
+   "name": "silu_s1",
+   "seed": 1,
+   "set": {
+    "activation": "silu"
+   }
+  },
+  {
+   "name": "ref_s2",
+   "seed": 2,
+   "set": {}
+  },
+  {
+   "name": "reflect_s2",
+   "seed": 2,
+   "set": {
+    "pad_mode": "reflect"
+   }
+  },
+  {
+   "name": "reflect3_s2",
+   "seed": 2,
+   "set": {
+    "pad_mode": "reflect",
+    "translate": 3
+   }
+  },
+  {
+   "name": "ann60_s2",
+   "seed": 2,
+   "set": {
+    "freeze_anneal": [
+     1,
+     0.35,
+     0.6
+    ]
+   }
+  },
+  {
+   "name": "ann75_s2",
+   "seed": 2,
+   "set": {
+    "freeze_anneal": [
+     1,
+     0.5,
+     0.75
+    ]
+   }
+  },
+  {
+   "name": "ann2_75_s2",
+   "seed": 2,
+   "set": {
+    "freeze_anneal": [
+     2,
+     0.5,
+     0.75
+    ]
+   }
+  },
+  {
+   "name": "frz60_s2",
+   "seed": 2,
+   "set": {
+    "freeze_early": [
+     [
+      0,
+      0.3
+     ],
+     [
+      1,
+      0.6
+     ]
+    ]
+   }
+  },
+  {
+   "name": "silu_s2",
+   "seed": 2,
+   "set": {
+    "activation": "silu"
+   }
+  }
+ ],
+ "tta_eval": {
+  "same": {},
+  "casc": {
+   "tta_keep": 0.3,
+   "tta_flip_keep": 0.5
+  },
+  "black": {
+   "tta_pad": "black"
+  },
+  "diag": {
+   "tta_diag": true
+  },
+  "diag_casc": {
+   "tta_diag": true,
+   "tta_keep": 0.3,
+   "tta_flip_keep": 0.5
+  }
+ }
+}

@@ -1,0 +1,130 @@
+{
+ "name": "ab5",
+ "seed": 0,
+ "source": "cells.py",
+ "base": {
+  "arch": "airbench94",
+  "data": "gpu",
+  "channels_last": true,
+  "amp": true,
+  "epochs": 10,
+  "batch_size": 512,
+  "num_workers": 2,
+  "widths": [
+   64,
+   256,
+   256
+  ],
+  "bn_momentum": 0.6,
+  "logit_scale": 0.1111111111111111,
+  "learning_rate": 11.5,
+  "momentum": 0.85,
+  "weight_decay": 0.0153,
+  "bias_scaler": 64.0,
+  "label_smoothing": 0.2,
+  "translate": 2,
+  "whiten_bias_epochs": 3,
+  "whiten_eps": 0.0005,
+  "la_every": 5,
+  "whiten_stride": 9,
+  "whiten_count": 5000
+ },
+ "runs": [
+  {
+   "name": "ab_w512_e10_s0",
+   "seed": 0,
+   "set": {
+    "epochs": 10,
+    "widths": [
+     64,
+     256,
+     512
+    ]
+   }
+  },
+  {
+   "name": "ab_w512_e10_s1",
+   "seed": 1,
+   "set": {
+    "epochs": 10,
+    "widths": [
+     64,
+     256,
+     512
+    ]
+   }
+  },
+  {
+   "name": "ab_w512_e10_s2",
+   "seed": 2,
+   "set": {
+    "epochs": 10,
+    "widths": [
+     64,
+     256,
+     512
+    ]
+   }
+  },
+  {
+   "name": "ab_w512_e16_s0",
+   "seed": 0,
+   "set": {
+    "epochs": 16,
+    "widths": [
+     64,
+     256,
+     512
+    ]
+   }
+  },
+  {
+   "name": "ab_w512_e16_s1",
+   "seed": 1,
+   "set": {
+    "epochs": 16,
+    "widths": [
+     64,
+     256,
+     512
+    ]
+   }
+  },
+  {
+   "name": "ab_w512_e16_s2",
+   "seed": 2,
+   "set": {
+    "epochs": 16,
+    "widths": [
+     64,
+     256,
+     512
+    ]
+   }
+  },
+  {
+   "name": "ab_w256_e10_s0",
+   "seed": 0,
+   "set": {
+    "epochs": 10,
+    "widths": [
+     64,
+     256,
+     256
+    ]
+   }
+  },
+  {
+   "name": "ab_w256_e16_s0",
+   "seed": 0,
+   "set": {
+    "epochs": 16,
+    "widths": [
+     64,
+     256,
+     256
+    ]
+   }
+  }
+ ]
+}

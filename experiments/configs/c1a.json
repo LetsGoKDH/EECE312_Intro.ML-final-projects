@@ -1,0 +1,152 @@
+{
+ "name": "c1a",
+ "seed": 0,
+ "base": {
+  "model": "fast",
+  "epochs": 10,
+  "batch_size": 1000,
+  "num_workers": 0,
+  "widths": [
+   64,
+   256,
+   512
+  ],
+  "logit_scale": 0.2222,
+  "whiten": true,
+  "schedule": "linear_step",
+  "learning_rate": 1.465,
+  "weight_decay": 0.00133,
+  "momentum": 0.85,
+  "bias_lr_scale": 1.0,
+  "label_smoothing": 0.2,
+  "tta": 1,
+  "channels_last": true,
+  "amp": true,
+  "data": "gpu",
+  "lookahead": true,
+  "translate": 2
+ },
+ "runs": [
+  {
+   "name": "stride1_s1",
+   "seed": 1,
+   "set": {}
+  },
+  {
+   "name": "stride1_s2",
+   "seed": 2,
+   "set": {}
+  },
+  {
+   "name": "stride1_s3",
+   "seed": 3,
+   "set": {}
+  },
+  {
+   "name": "stride1_s4",
+   "seed": 4,
+   "set": {}
+  },
+  {
+   "name": "stride9_s0",
+   "seed": 0,
+   "set": {
+    "whiten_stride": 9
+   }
+  },
+  {
+   "name": "stride9_s1",
+   "seed": 1,
+   "set": {
+    "whiten_stride": 9
+   }
+  },
+  {
+   "name": "stride9_s2",
+   "seed": 2,
+   "set": {
+    "whiten_stride": 9
+   }
+  },
+  {
+   "name": "stride9_s3",
+   "seed": 3,
+   "set": {
+    "whiten_stride": 9
+   }
+  },
+  {
+   "name": "stride9_s4",
+   "seed": 4,
+   "set": {
+    "whiten_stride": 9
+   }
+  },
+  {
+   "name": "p512_e20",
+   "seed": 0,
+   "set": {
+    "epochs": 20
+   }
+  },
+  {
+   "name": "p512_e24_cut",
+   "seed": 0,
+   "set": {
+    "epochs": 24,
+    "cutout": 12,
+    "translate": 4
+   }
+  },
+  {
+   "name": "p512_e40_cut",
+   "seed": 0,
+   "set": {
+    "epochs": 40,
+    "cutout": 12,
+    "translate": 4
+   }
+  },
+  {
+   "name": "p768_e20",
+   "seed": 0,
+   "set": {
+    "epochs": 20,
+    "widths": [
+     64,
+     256,
+     768
+    ]
+   }
+  },
+  {
+   "name": "p768_d223_e20",
+   "seed": 0,
+   "set": {
+    "epochs": 20,
+    "widths": [
+     64,
+     256,
+     768
+    ],
+    "depths": [
+     2,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "name": "p128_384_768_e20",
+   "seed": 0,
+   "set": {
+    "epochs": 20,
+    "widths": [
+     128,
+     384,
+     768
+    ]
+   }
+  }
+ ]
+}

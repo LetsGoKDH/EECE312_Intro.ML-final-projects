@@ -1,0 +1,318 @@
+{
+ "name": "s3b",
+ "seed": 0,
+ "base": {
+  "model": "fast",
+  "epochs": 10,
+  "batch_size": 1000,
+  "num_workers": 0,
+  "widths": [
+   64,
+   256,
+   512
+  ],
+  "logit_scale": 0.1111,
+  "whiten": true,
+  "schedule": "linear_step",
+  "learning_rate": 1.465,
+  "weight_decay": 0.00133,
+  "momentum": 0.85,
+  "bias_lr_scale": 64.0,
+  "label_smoothing": 0.2,
+  "tta": 1,
+  "channels_last": true,
+  "amp": true,
+  "data": "gpu"
+ },
+ "runs": [
+  {
+   "name": "w512_s1",
+   "seed": 1,
+   "set": {}
+  },
+  {
+   "name": "w512_s2",
+   "seed": 2,
+   "set": {}
+  },
+  {
+   "name": "w256_s0",
+   "seed": 0,
+   "set": {
+    "widths": [
+     64,
+     256,
+     256
+    ]
+   }
+  },
+  {
+   "name": "w256_s1",
+   "seed": 1,
+   "set": {
+    "widths": [
+     64,
+     256,
+     256
+    ]
+   }
+  },
+  {
+   "name": "w256_s2",
+   "seed": 2,
+   "set": {
+    "widths": [
+     64,
+     256,
+     256
+    ]
+   }
+  },
+  {
+   "name": "w384_s0",
+   "seed": 0,
+   "set": {
+    "widths": [
+     64,
+     256,
+     384
+    ]
+   }
+  },
+  {
+   "name": "w384_s1",
+   "seed": 1,
+   "set": {
+    "widths": [
+     64,
+     256,
+     384
+    ]
+   }
+  },
+  {
+   "name": "w384_s2",
+   "seed": 2,
+   "set": {
+    "widths": [
+     64,
+     256,
+     384
+    ]
+   }
+  },
+  {
+   "name": "w768_s0",
+   "seed": 0,
+   "set": {
+    "widths": [
+     64,
+     256,
+     768
+    ]
+   }
+  },
+  {
+   "name": "w768_s1",
+   "seed": 1,
+   "set": {
+    "widths": [
+     64,
+     256,
+     768
+    ]
+   }
+  },
+  {
+   "name": "w768_s2",
+   "seed": 2,
+   "set": {
+    "widths": [
+     64,
+     256,
+     768
+    ]
+   }
+  },
+  {
+   "name": "w128_384_384_s0",
+   "seed": 0,
+   "set": {
+    "widths": [
+     128,
+     384,
+     384
+    ]
+   }
+  },
+  {
+   "name": "w128_384_384_s1",
+   "seed": 1,
+   "set": {
+    "widths": [
+     128,
+     384,
+     384
+    ]
+   }
+  },
+  {
+   "name": "w128_384_384_s2",
+   "seed": 2,
+   "set": {
+    "widths": [
+     128,
+     384,
+     384
+    ]
+   }
+  },
+  {
+   "name": "w1024",
+   "seed": 0,
+   "set": {
+    "widths": [
+     64,
+     256,
+     1024
+    ]
+   }
+  },
+  {
+   "name": "w96_256_512",
+   "seed": 0,
+   "set": {
+    "widths": [
+     96,
+     256,
+     512
+    ]
+   }
+  },
+  {
+   "name": "w48_256_512",
+   "seed": 0,
+   "set": {
+    "widths": [
+     48,
+     256,
+     512
+    ]
+   }
+  },
+  {
+   "name": "w64_384_512",
+   "seed": 0,
+   "set": {
+    "widths": [
+     64,
+     384,
+     512
+    ]
+   }
+  },
+  {
+   "name": "w64_384_768",
+   "seed": 0,
+   "set": {
+    "widths": [
+     64,
+     384,
+     768
+    ]
+   }
+  },
+  {
+   "name": "w96_384_768",
+   "seed": 0,
+   "set": {
+    "widths": [
+     96,
+     384,
+     768
+    ]
+   }
+  },
+  {
+   "name": "d223",
+   "seed": 0,
+   "set": {
+    "depths": [
+     2,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "name": "d233",
+   "seed": 0,
+   "set": {
+    "depths": [
+     2,
+     3,
+     3
+    ]
+   }
+  },
+  {
+   "name": "d232",
+   "seed": 0,
+   "set": {
+    "depths": [
+     2,
+     3,
+     2
+    ]
+   }
+  },
+  {
+   "name": "w512_e8",
+   "seed": 0,
+   "set": {
+    "epochs": 8
+   }
+  },
+  {
+   "name": "w512_e12",
+   "seed": 0,
+   "set": {
+    "epochs": 12
+   }
+  },
+  {
+   "name": "w768_e8",
+   "seed": 0,
+   "set": {
+    "widths": [
+     64,
+     256,
+     768
+    ],
+    "epochs": 8
+   }
+  },
+  {
+   "name": "w512_repeat",
+   "seed": 0,
+   "set": {}
+  }
+ ],
+ "profile": {
+  "w512": {},
+  "w768": {
+   "widths": [
+    64,
+    256,
+    768
+   ]
+  },
+  "d223": {
+   "depths": [
+    2,
+    2,
+    3
+   ]
+  }
+ }
+}

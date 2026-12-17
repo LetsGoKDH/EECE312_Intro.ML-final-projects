@@ -1,0 +1,1042 @@
+{
+  "name": "ar4",
+  "seed": 0,
+  "base": {
+    "model": "fast",
+    "epochs": 12,
+    "batch_size": 1000,
+    "num_workers": 0,
+    "widths": [
+      64,
+      256,
+      512
+    ],
+    "logit_scale": 0.1389,
+    "whiten": true,
+    "schedule": "linear_step",
+    "learning_rate": 2.1975000000000002,
+    "weight_decay": 0.00148,
+    "momentum": 0.85,
+    "bias_lr_scale": 16.0,
+    "label_smoothing": 0.25,
+    "tta": 2,
+    "channels_last": true,
+    "amp": true,
+    "data": "gpu",
+    "lookahead": true,
+    "translate": 2,
+    "depths": [
+      3,
+      3,
+      3
+    ],
+    "first_kernels": [
+      3,
+      3,
+      2
+    ],
+    "global_pool": "maxmean",
+    "bn_momentum": 0.5,
+    "pairs": [
+      [
+        [
+          1,
+          64
+        ],
+        [
+          1,
+          64
+        ]
+      ],
+      [
+        [
+          3,
+          192
+        ],
+        [
+          1,
+          256
+        ]
+      ],
+      [
+        [
+          3,
+          384
+        ],
+        [
+          3,
+          512
+        ]
+      ]
+    ],
+    "color_jitter": [
+      0.1,
+      0.2
+    ],
+    "freeze_early": [
+      0,
+      0.25
+    ],
+    "low_res": [
+      [
+        20,
+        0.15
+      ],
+      [
+        24,
+        0.5
+      ]
+    ],
+    "whiten_count": 1000,
+    "whiten_stride": 45,
+    "knn_k": 5,
+    "knn_temperature": 0.3,
+    "knn_weight": 2.0,
+    "knn_hub": 0.5,
+    "tta_flip_share": 0.5,
+    "tta_shift_share": 0.3,
+    "prefetch": true,
+    "whiten_eps": 0.01,
+    "pad_mode": "reflect",
+    "head_fit": "knn",
+    "head_pass": "both",
+    "head_pca": [
+      512,
+      true
+    ],
+    "head_hub_ref": 8,
+    "head_k": 5,
+    "head_temp": 0.3,
+    "head_mix": 2.0,
+    "head_hub": 0.5,
+    "tta_flip_keep": 0.5,
+    "tta_keep": 0.3
+  },
+  "head_eval": {
+    "noknn": {
+      "head_fit": null
+    }
+  },
+  "runs": [
+    {
+      "name": "base_s930",
+      "seed": 930,
+      "set": {}
+    },
+    {
+      "name": "msd_s930",
+      "seed": 930,
+      "set": {
+        "ms_tap": 1,
+        "ms_detach": true,
+        "head_pca": [
+          768,
+          true
+        ]
+      }
+    },
+    {
+      "name": "w768e10_s930",
+      "seed": 930,
+      "set": {
+        "widths": [
+          64,
+          256,
+          768
+        ],
+        "pairs": [
+          [
+            [
+              1,
+              64
+            ],
+            [
+              1,
+              64
+            ]
+          ],
+          [
+            [
+              3,
+              192
+            ],
+            [
+              1,
+              256
+            ]
+          ],
+          [
+            [
+              3,
+              512
+            ],
+            [
+              3,
+              768
+            ]
+          ]
+        ],
+        "epochs": 10,
+        "head_pca": [
+          768,
+          true
+        ]
+      }
+    },
+    {
+      "name": "msd_w768e10_s930",
+      "seed": 930,
+      "set": {
+        "widths": [
+          64,
+          256,
+          768
+        ],
+        "pairs": [
+          [
+            [
+              1,
+              64
+            ],
+            [
+              1,
+              64
+            ]
+          ],
+          [
+            [
+              3,
+              192
+            ],
+            [
+              1,
+              256
+            ]
+          ],
+          [
+            [
+              3,
+              512
+            ],
+            [
+              3,
+              768
+            ]
+          ]
+        ],
+        "epochs": 10,
+        "ms_tap": 1,
+        "ms_detach": true,
+        "head_pca": [
+          1024,
+          true
+        ]
+      }
+    },
+    {
+      "name": "msd_s931",
+      "seed": 931,
+      "set": {
+        "ms_tap": 1,
+        "ms_detach": true,
+        "head_pca": [
+          768,
+          true
+        ]
+      }
+    },
+    {
+      "name": "w768e10_s931",
+      "seed": 931,
+      "set": {
+        "widths": [
+          64,
+          256,
+          768
+        ],
+        "pairs": [
+          [
+            [
+              1,
+              64
+            ],
+            [
+              1,
+              64
+            ]
+          ],
+          [
+            [
+              3,
+              192
+            ],
+            [
+              1,
+              256
+            ]
+          ],
+          [
+            [
+              3,
+              512
+            ],
+            [
+              3,
+              768
+            ]
+          ]
+        ],
+        "epochs": 10,
+        "head_pca": [
+          768,
+          true
+        ]
+      }
+    },
+    {
+      "name": "msd_w768e10_s931",
+      "seed": 931,
+      "set": {
+        "widths": [
+          64,
+          256,
+          768
+        ],
+        "pairs": [
+          [
+            [
+              1,
+              64
+            ],
+            [
+              1,
+              64
+            ]
+          ],
+          [
+            [
+              3,
+              192
+            ],
+            [
+              1,
+              256
+            ]
+          ],
+          [
+            [
+              3,
+              512
+            ],
+            [
+              3,
+              768
+            ]
+          ]
+        ],
+        "epochs": 10,
+        "ms_tap": 1,
+        "ms_detach": true,
+        "head_pca": [
+          1024,
+          true
+        ]
+      }
+    },
+    {
+      "name": "base_s931",
+      "seed": 931,
+      "set": {}
+    },
+    {
+      "name": "w768e10_s932",
+      "seed": 932,
+      "set": {
+        "widths": [
+          64,
+          256,
+          768
+        ],
+        "pairs": [
+          [
+            [
+              1,
+              64
+            ],
+            [
+              1,
+              64
+            ]
+          ],
+          [
+            [
+              3,
+              192
+            ],
+            [
+              1,
+              256
+            ]
+          ],
+          [
+            [
+              3,
+              512
+            ],
+            [
+              3,
+              768
+            ]
+          ]
+        ],
+        "epochs": 10,
+        "head_pca": [
+          768,
+          true
+        ]
+      }
+    },
+    {
+      "name": "msd_w768e10_s932",
+      "seed": 932,
+      "set": {
+        "widths": [
+          64,
+          256,
+          768
+        ],
+        "pairs": [
+          [
+            [
+              1,
+              64
+            ],
+            [
+              1,
+              64
+            ]
+          ],
+          [
+            [
+              3,
+              192
+            ],
+            [
+              1,
+              256
+            ]
+          ],
+          [
+            [
+              3,
+              512
+            ],
+            [
+              3,
+              768
+            ]
+          ]
+        ],
+        "epochs": 10,
+        "ms_tap": 1,
+        "ms_detach": true,
+        "head_pca": [
+          1024,
+          true
+        ]
+      }
+    },
+    {
+      "name": "base_s932",
+      "seed": 932,
+      "set": {}
+    },
+    {
+      "name": "msd_s932",
+      "seed": 932,
+      "set": {
+        "ms_tap": 1,
+        "ms_detach": true,
+        "head_pca": [
+          768,
+          true
+        ]
+      }
+    },
+    {
+      "name": "msd_w768e10_s933",
+      "seed": 933,
+      "set": {
+        "widths": [
+          64,
+          256,
+          768
+        ],
+        "pairs": [
+          [
+            [
+              1,
+              64
+            ],
+            [
+              1,
+              64
+            ]
+          ],
+          [
+            [
+              3,
+              192
+            ],
+            [
+              1,
+              256
+            ]
+          ],
+          [
+            [
+              3,
+              512
+            ],
+            [
+              3,
+              768
+            ]
+          ]
+        ],
+        "epochs": 10,
+        "ms_tap": 1,
+        "ms_detach": true,
+        "head_pca": [
+          1024,
+          true
+        ]
+      }
+    },
+    {
+      "name": "base_s933",
+      "seed": 933,
+      "set": {}
+    },
+    {
+      "name": "msd_s933",
+      "seed": 933,
+      "set": {
+        "ms_tap": 1,
+        "ms_detach": true,
+        "head_pca": [
+          768,
+          true
+        ]
+      }
+    },
+    {
+      "name": "w768e10_s933",
+      "seed": 933,
+      "set": {
+        "widths": [
+          64,
+          256,
+          768
+        ],
+        "pairs": [
+          [
+            [
+              1,
+              64
+            ],
+            [
+              1,
+              64
+            ]
+          ],
+          [
+            [
+              3,
+              192
+            ],
+            [
+              1,
+              256
+            ]
+          ],
+          [
+            [
+              3,
+              512
+            ],
+            [
+              3,
+              768
+            ]
+          ]
+        ],
+        "epochs": 10,
+        "head_pca": [
+          768,
+          true
+        ]
+      }
+    },
+    {
+      "name": "base_s934",
+      "seed": 934,
+      "set": {}
+    },
+    {
+      "name": "msd_s934",
+      "seed": 934,
+      "set": {
+        "ms_tap": 1,
+        "ms_detach": true,
+        "head_pca": [
+          768,
+          true
+        ]
+      }
+    },
+    {
+      "name": "w768e10_s934",
+      "seed": 934,
+      "set": {
+        "widths": [
+          64,
+          256,
+          768
+        ],
+        "pairs": [
+          [
+            [
+              1,
+              64
+            ],
+            [
+              1,
+              64
+            ]
+          ],
+          [
+            [
+              3,
+              192
+            ],
+            [
+              1,
+              256
+            ]
+          ],
+          [
+            [
+              3,
+              512
+            ],
+            [
+              3,
+              768
+            ]
+          ]
+        ],
+        "epochs": 10,
+        "head_pca": [
+          768,
+          true
+        ]
+      }
+    },
+    {
+      "name": "msd_w768e10_s934",
+      "seed": 934,
+      "set": {
+        "widths": [
+          64,
+          256,
+          768
+        ],
+        "pairs": [
+          [
+            [
+              1,
+              64
+            ],
+            [
+              1,
+              64
+            ]
+          ],
+          [
+            [
+              3,
+              192
+            ],
+            [
+              1,
+              256
+            ]
+          ],
+          [
+            [
+              3,
+              512
+            ],
+            [
+              3,
+              768
+            ]
+          ]
+        ],
+        "epochs": 10,
+        "ms_tap": 1,
+        "ms_detach": true,
+        "head_pca": [
+          1024,
+          true
+        ]
+      }
+    },
+    {
+      "name": "msd_s935",
+      "seed": 935,
+      "set": {
+        "ms_tap": 1,
+        "ms_detach": true,
+        "head_pca": [
+          768,
+          true
+        ]
+      }
+    },
+    {
+      "name": "w768e10_s935",
+      "seed": 935,
+      "set": {
+        "widths": [
+          64,
+          256,
+          768
+        ],
+        "pairs": [
+          [
+            [
+              1,
+              64
+            ],
+            [
+              1,
+              64
+            ]
+          ],
+          [
+            [
+              3,
+              192
+            ],
+            [
+              1,
+              256
+            ]
+          ],
+          [
+            [
+              3,
+              512
+            ],
+            [
+              3,
+              768
+            ]
+          ]
+        ],
+        "epochs": 10,
+        "head_pca": [
+          768,
+          true
+        ]
+      }
+    },
+    {
+      "name": "msd_w768e10_s935",
+      "seed": 935,
+      "set": {
+        "widths": [
+          64,
+          256,
+          768
+        ],
+        "pairs": [
+          [
+            [
+              1,
+              64
+            ],
+            [
+              1,
+              64
+            ]
+          ],
+          [
+            [
+              3,
+              192
+            ],
+            [
+              1,
+              256
+            ]
+          ],
+          [
+            [
+              3,
+              512
+            ],
+            [
+              3,
+              768
+            ]
+          ]
+        ],
+        "epochs": 10,
+        "ms_tap": 1,
+        "ms_detach": true,
+        "head_pca": [
+          1024,
+          true
+        ]
+      }
+    },
+    {
+      "name": "base_s935",
+      "seed": 935,
+      "set": {}
+    },
+    {
+      "name": "w768e10_s936",
+      "seed": 936,
+      "set": {
+        "widths": [
+          64,
+          256,
+          768
+        ],
+        "pairs": [
+          [
+            [
+              1,
+              64
+            ],
+            [
+              1,
+              64
+            ]
+          ],
+          [
+            [
+              3,
+              192
+            ],
+            [
+              1,
+              256
+            ]
+          ],
+          [
+            [
+              3,
+              512
+            ],
+            [
+              3,
+              768
+            ]
+          ]
+        ],
+        "epochs": 10,
+        "head_pca": [
+          768,
+          true
+        ]
+      }
+    },
+    {
+      "name": "msd_w768e10_s936",
+      "seed": 936,
+      "set": {
+        "widths": [
+          64,
+          256,
+          768
+        ],
+        "pairs": [
+          [
+            [
+              1,
+              64
+            ],
+            [
+              1,
+              64
+            ]
+          ],
+          [
+            [
+              3,
+              192
+            ],
+            [
+              1,
+              256
+            ]
+          ],
+          [
+            [
+              3,
+              512
+            ],
+            [
+              3,
+              768
+            ]
+          ]
+        ],
+        "epochs": 10,
+        "ms_tap": 1,
+        "ms_detach": true,
+        "head_pca": [
+          1024,
+          true
+        ]
+      }
+    },
+    {
+      "name": "base_s936",
+      "seed": 936,
+      "set": {}
+    },
+    {
+      "name": "msd_s936",
+      "seed": 936,
+      "set": {
+        "ms_tap": 1,
+        "ms_detach": true,
+        "head_pca": [
+          768,
+          true
+        ]
+      }
+    },
+    {
+      "name": "msd_w768e10_s937",
+      "seed": 937,
+      "set": {
+        "widths": [
+          64,
+          256,
+          768
+        ],
+        "pairs": [
+          [
+            [
+              1,
+              64
+            ],
+            [
+              1,
+              64
+            ]
+          ],
+          [
+            [
+              3,
+              192
+            ],
+            [
+              1,
+              256
+            ]
+          ],
+          [
+            [
+              3,
+              512
+            ],
+            [
+              3,
+              768
+            ]
+          ]
+        ],
+        "epochs": 10,
+        "ms_tap": 1,
+        "ms_detach": true,
+        "head_pca": [
+          1024,
+          true
+        ]
+      }
+    },
+    {
+      "name": "base_s937",
+      "seed": 937,
+      "set": {}
+    },
+    {
+      "name": "msd_s937",
+      "seed": 937,
+      "set": {
+        "ms_tap": 1,
+        "ms_detach": true,
+        "head_pca": [
+          768,
+          true
+        ]
+      }
+    },
+    {
+      "name": "w768e10_s937",
+      "seed": 937,
+      "set": {
+        "widths": [
+          64,
+          256,
+          768
+        ],
+        "pairs": [
+          [
+            [
+              1,
+              64
+            ],
+            [
+              1,
+              64
+            ]
+          ],
+          [
+            [
+              3,
+              192
+            ],
+            [
+              1,
+              256
+            ]
+          ],
+          [
+            [
+              3,
+              512
+            ],
+            [
+              3,
+              768
+            ]
+          ]
+        ],
+        "epochs": 10,
+        "head_pca": [
+          768,
+          true
+        ]
+      }
+    }
+  ]
+}

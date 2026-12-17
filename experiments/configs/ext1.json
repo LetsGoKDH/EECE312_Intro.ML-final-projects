@@ -1,0 +1,343 @@
+{
+ "name": "ext1",
+ "seed": 0,
+ "base": {
+  "epochs": 12,
+  "batch_size": 1000,
+  "num_workers": 0,
+  "amp": true,
+  "widths": [
+   64,
+   256,
+   512
+  ],
+  "pairs": [
+   [
+    [
+     1,
+     64
+    ],
+    [
+     1,
+     64
+    ]
+   ],
+   [
+    [
+     3,
+     192
+    ],
+    [
+     1,
+     256
+    ]
+   ],
+   [
+    [
+     3,
+     384
+    ],
+    [
+     3,
+     512
+    ]
+   ]
+  ],
+  "first_kernels": [
+   3,
+   3,
+   2
+  ],
+  "bn_momentum": 0.5,
+  "logit_scale": 0.1389,
+  "learning_rate": 2.1975000000000002,
+  "momentum": 0.85,
+  "weight_decay": 0.00148,
+  "bias_lr_scale": 16.0,
+  "label_smoothing": 0.25,
+  "translate": 2,
+  "color_jitter": [
+   0.1,
+   0.2
+  ],
+  "low_res": [
+   [
+    20,
+    0.15
+   ],
+   [
+    24,
+    0.5
+   ]
+  ],
+  "whiten_count": 1000,
+  "whiten_stride": 45,
+  "knn_k": 5,
+  "knn_temperature": 0.3,
+  "knn_weight": 2.0,
+  "knn_hub": 0.5,
+  "tta_flip_share": 0.5,
+  "tta_shift_share": 0.3,
+  "model": "fast",
+  "data": "gpu",
+  "schedule": "linear_step",
+  "whiten": true,
+  "channels_last": true,
+  "lookahead": true,
+  "prefetch": true,
+  "global_pool": "maxmean",
+  "depths": [
+   3,
+   3,
+   3
+  ],
+  "whiten_eps": 0.01,
+  "pad_mode": "reflect",
+  "head_fit": "knn",
+  "head_pass": "both",
+  "head_pca": [
+   512,
+   true
+  ],
+  "head_hub_ref": 8,
+  "tta": 2,
+  "head_k": 5,
+  "head_temp": 0.3,
+  "head_mix": 2.0,
+  "head_hub": 0.5,
+  "tta_flip_keep": 0.5,
+  "tta_keep": 0.3,
+  "freeze_early": [
+   0,
+   0.25
+  ],
+  "fused": true,
+  "head_keep_bank": true
+ },
+ "head_eval": {
+  "noknn": {
+   "head_fit": null
+  }
+ },
+ "runs": [
+  {
+   "name": "e1_s260",
+   "seed": 260,
+   "set": {
+    "epochs": 1
+   }
+  },
+  {
+   "name": "e2_s260",
+   "seed": 260,
+   "set": {
+    "epochs": 2
+   }
+  },
+  {
+   "name": "e3_s260",
+   "seed": 260,
+   "set": {
+    "epochs": 3
+   }
+  },
+  {
+   "name": "e4_s260",
+   "seed": 260,
+   "set": {
+    "epochs": 4
+   }
+  },
+  {
+   "name": "e1_s261",
+   "seed": 261,
+   "set": {
+    "epochs": 1
+   }
+  },
+  {
+   "name": "e2_s261",
+   "seed": 261,
+   "set": {
+    "epochs": 2
+   }
+  },
+  {
+   "name": "e3_s261",
+   "seed": 261,
+   "set": {
+    "epochs": 3
+   }
+  },
+  {
+   "name": "e4_s261",
+   "seed": 261,
+   "set": {
+    "epochs": 4
+   }
+  },
+  {
+   "name": "e1_s262",
+   "seed": 262,
+   "set": {
+    "epochs": 1
+   }
+  },
+  {
+   "name": "e2_s262",
+   "seed": 262,
+   "set": {
+    "epochs": 2
+   }
+  },
+  {
+   "name": "e3_s262",
+   "seed": 262,
+   "set": {
+    "epochs": 3
+   }
+  },
+  {
+   "name": "e4_s262",
+   "seed": 262,
+   "set": {
+    "epochs": 4
+   }
+  },
+  {
+   "name": "e1nk_s260",
+   "seed": 260,
+   "set": {
+    "epochs": 1,
+    "head_fit": null
+   }
+  },
+  {
+   "name": "e2nk_s260",
+   "seed": 260,
+   "set": {
+    "epochs": 2,
+    "head_fit": null
+   }
+  },
+  {
+   "name": "e3nk_s260",
+   "seed": 260,
+   "set": {
+    "epochs": 3,
+    "head_fit": null
+   }
+  },
+  {
+   "name": "e1nk_s261",
+   "seed": 261,
+   "set": {
+    "epochs": 1,
+    "head_fit": null
+   }
+  },
+  {
+   "name": "e2nk_s261",
+   "seed": 261,
+   "set": {
+    "epochs": 2,
+    "head_fit": null
+   }
+  },
+  {
+   "name": "e3nk_s261",
+   "seed": 261,
+   "set": {
+    "epochs": 3,
+    "head_fit": null
+   }
+  },
+  {
+   "name": "e1nk_s262",
+   "seed": 262,
+   "set": {
+    "epochs": 1,
+    "head_fit": null
+   }
+  },
+  {
+   "name": "e2nk_s262",
+   "seed": 262,
+   "set": {
+    "epochs": 2,
+    "head_fit": null
+   }
+  },
+  {
+   "name": "e3nk_s262",
+   "seed": 262,
+   "set": {
+    "epochs": 3,
+    "head_fit": null
+   }
+  },
+  {
+   "name": "n64e16_s263",
+   "seed": 263,
+   "set": {
+    "epochs": 16
+   }
+  },
+  {
+   "name": "n64e24_s263",
+   "seed": 263,
+   "set": {
+    "epochs": 24
+   }
+  },
+  {
+   "name": "n64e36_s263",
+   "seed": 263,
+   "set": {
+    "epochs": 36
+   }
+  },
+  {
+   "name": "n64e48_s263",
+   "seed": 263,
+   "set": {
+    "epochs": 48
+   }
+  },
+  {
+   "name": "n64e16_s264",
+   "seed": 264,
+   "set": {
+    "epochs": 16
+   }
+  },
+  {
+   "name": "n64e24_s264",
+   "seed": 264,
+   "set": {
+    "epochs": 24
+   }
+  },
+  {
+   "name": "n64e36_s264",
+   "seed": 264,
+   "set": {
+    "epochs": 36
+   }
+  },
+  {
+   "name": "n64e48_s264",
+   "seed": 264,
+   "set": {
+    "epochs": 48
+   }
+  },
+  {
+   "name": "n64e72_s263",
+   "seed": 263,
+   "set": {
+    "epochs": 72
+   }
+  }
+ ]
+}

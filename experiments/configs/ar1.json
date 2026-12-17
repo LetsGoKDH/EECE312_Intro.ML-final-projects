@@ -1,0 +1,506 @@
+{
+ "name": "ar1",
+ "seed": 0,
+ "base": {
+  "model": "fast",
+  "epochs": 12,
+  "batch_size": 1000,
+  "num_workers": 0,
+  "widths": [
+   64,
+   256,
+   512
+  ],
+  "logit_scale": 0.1389,
+  "whiten": true,
+  "schedule": "linear_step",
+  "learning_rate": 2.1975000000000002,
+  "weight_decay": 0.00148,
+  "momentum": 0.85,
+  "bias_lr_scale": 16.0,
+  "label_smoothing": 0.25,
+  "tta": 2,
+  "channels_last": true,
+  "amp": true,
+  "data": "gpu",
+  "lookahead": true,
+  "translate": 2,
+  "depths": [
+   3,
+   3,
+   3
+  ],
+  "first_kernels": [
+   3,
+   3,
+   2
+  ],
+  "global_pool": "maxmean",
+  "bn_momentum": 0.5,
+  "pairs": [
+   [
+    [
+     1,
+     64
+    ],
+    [
+     1,
+     64
+    ]
+   ],
+   [
+    [
+     3,
+     192
+    ],
+    [
+     1,
+     256
+    ]
+   ],
+   [
+    [
+     3,
+     384
+    ],
+    [
+     3,
+     512
+    ]
+   ]
+  ],
+  "color_jitter": [
+   0.1,
+   0.2
+  ],
+  "freeze_early": [
+   0,
+   0.25
+  ],
+  "low_res": [
+   [
+    20,
+    0.15
+   ],
+   [
+    24,
+    0.5
+   ]
+  ],
+  "whiten_count": 1000,
+  "whiten_stride": 45,
+  "knn_k": 5,
+  "knn_temperature": 0.3,
+  "knn_weight": 2.0,
+  "knn_hub": 0.5,
+  "tta_flip_share": 0.5,
+  "tta_shift_share": 0.3,
+  "prefetch": true,
+  "whiten_eps": 0.01,
+  "pad_mode": "reflect",
+  "head_fit": "knn",
+  "head_pass": "both",
+  "head_pca": [
+   512,
+   true
+  ],
+  "head_hub_ref": 8,
+  "head_k": 5,
+  "head_temp": 0.3,
+  "head_mix": 2.0,
+  "head_hub": 0.5,
+  "tta_flip_keep": 0.5,
+  "tta_keep": 0.3
+ },
+ "head_eval": {
+  "noknn": {
+   "head_fit": null
+  }
+ },
+ "runs": [
+  {
+   "name": "base_s900",
+   "seed": 900,
+   "set": {}
+  },
+  {
+   "name": "ms_s900",
+   "seed": 900,
+   "set": {
+    "ms_tap": 1,
+    "head_pca": [
+     768,
+     true
+    ]
+   }
+  },
+  {
+   "name": "msd_s900",
+   "seed": 900,
+   "set": {
+    "ms_tap": 1,
+    "ms_detach": true,
+    "head_pca": [
+     768,
+     true
+    ]
+   }
+  },
+  {
+   "name": "dw3_s900",
+   "seed": 900,
+   "set": {
+    "separable": [
+     2
+    ]
+   }
+  },
+  {
+   "name": "dwall_s900",
+   "seed": 900,
+   "set": {
+    "separable": [
+     0,
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "name": "ms_s901",
+   "seed": 901,
+   "set": {
+    "ms_tap": 1,
+    "head_pca": [
+     768,
+     true
+    ]
+   }
+  },
+  {
+   "name": "msd_s901",
+   "seed": 901,
+   "set": {
+    "ms_tap": 1,
+    "ms_detach": true,
+    "head_pca": [
+     768,
+     true
+    ]
+   }
+  },
+  {
+   "name": "dw3_s901",
+   "seed": 901,
+   "set": {
+    "separable": [
+     2
+    ]
+   }
+  },
+  {
+   "name": "dwall_s901",
+   "seed": 901,
+   "set": {
+    "separable": [
+     0,
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "name": "base_s901",
+   "seed": 901,
+   "set": {}
+  },
+  {
+   "name": "msd_s902",
+   "seed": 902,
+   "set": {
+    "ms_tap": 1,
+    "ms_detach": true,
+    "head_pca": [
+     768,
+     true
+    ]
+   }
+  },
+  {
+   "name": "dw3_s902",
+   "seed": 902,
+   "set": {
+    "separable": [
+     2
+    ]
+   }
+  },
+  {
+   "name": "dwall_s902",
+   "seed": 902,
+   "set": {
+    "separable": [
+     0,
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "name": "base_s902",
+   "seed": 902,
+   "set": {}
+  },
+  {
+   "name": "ms_s902",
+   "seed": 902,
+   "set": {
+    "ms_tap": 1,
+    "head_pca": [
+     768,
+     true
+    ]
+   }
+  },
+  {
+   "name": "dw3_s903",
+   "seed": 903,
+   "set": {
+    "separable": [
+     2
+    ]
+   }
+  },
+  {
+   "name": "dwall_s903",
+   "seed": 903,
+   "set": {
+    "separable": [
+     0,
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "name": "base_s903",
+   "seed": 903,
+   "set": {}
+  },
+  {
+   "name": "ms_s903",
+   "seed": 903,
+   "set": {
+    "ms_tap": 1,
+    "head_pca": [
+     768,
+     true
+    ]
+   }
+  },
+  {
+   "name": "msd_s903",
+   "seed": 903,
+   "set": {
+    "ms_tap": 1,
+    "ms_detach": true,
+    "head_pca": [
+     768,
+     true
+    ]
+   }
+  },
+  {
+   "name": "dwall_s904",
+   "seed": 904,
+   "set": {
+    "separable": [
+     0,
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "name": "base_s904",
+   "seed": 904,
+   "set": {}
+  },
+  {
+   "name": "ms_s904",
+   "seed": 904,
+   "set": {
+    "ms_tap": 1,
+    "head_pca": [
+     768,
+     true
+    ]
+   }
+  },
+  {
+   "name": "msd_s904",
+   "seed": 904,
+   "set": {
+    "ms_tap": 1,
+    "ms_detach": true,
+    "head_pca": [
+     768,
+     true
+    ]
+   }
+  },
+  {
+   "name": "dw3_s904",
+   "seed": 904,
+   "set": {
+    "separable": [
+     2
+    ]
+   }
+  },
+  {
+   "name": "base_s905",
+   "seed": 905,
+   "set": {}
+  },
+  {
+   "name": "ms_s905",
+   "seed": 905,
+   "set": {
+    "ms_tap": 1,
+    "head_pca": [
+     768,
+     true
+    ]
+   }
+  },
+  {
+   "name": "msd_s905",
+   "seed": 905,
+   "set": {
+    "ms_tap": 1,
+    "ms_detach": true,
+    "head_pca": [
+     768,
+     true
+    ]
+   }
+  },
+  {
+   "name": "dw3_s905",
+   "seed": 905,
+   "set": {
+    "separable": [
+     2
+    ]
+   }
+  },
+  {
+   "name": "dwall_s905",
+   "seed": 905,
+   "set": {
+    "separable": [
+     0,
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "name": "ms_s906",
+   "seed": 906,
+   "set": {
+    "ms_tap": 1,
+    "head_pca": [
+     768,
+     true
+    ]
+   }
+  },
+  {
+   "name": "msd_s906",
+   "seed": 906,
+   "set": {
+    "ms_tap": 1,
+    "ms_detach": true,
+    "head_pca": [
+     768,
+     true
+    ]
+   }
+  },
+  {
+   "name": "dw3_s906",
+   "seed": 906,
+   "set": {
+    "separable": [
+     2
+    ]
+   }
+  },
+  {
+   "name": "dwall_s906",
+   "seed": 906,
+   "set": {
+    "separable": [
+     0,
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "name": "base_s906",
+   "seed": 906,
+   "set": {}
+  },
+  {
+   "name": "msd_s907",
+   "seed": 907,
+   "set": {
+    "ms_tap": 1,
+    "ms_detach": true,
+    "head_pca": [
+     768,
+     true
+    ]
+   }
+  },
+  {
+   "name": "dw3_s907",
+   "seed": 907,
+   "set": {
+    "separable": [
+     2
+    ]
+   }
+  },
+  {
+   "name": "dwall_s907",
+   "seed": 907,
+   "set": {
+    "separable": [
+     0,
+     1,
+     2
+    ]
+   }
+  },
+  {
+   "name": "base_s907",
+   "seed": 907,
+   "set": {}
+  },
+  {
+   "name": "ms_s907",
+   "seed": 907,
+   "set": {
+    "ms_tap": 1,
+    "head_pca": [
+     768,
+     true
+    ]
+   }
+  }
+ ]
+}

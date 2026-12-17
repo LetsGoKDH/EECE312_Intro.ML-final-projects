@@ -1,0 +1,415 @@
+{
+ "name": "g12",
+ "seed": 0,
+ "base": {
+  "epochs": 20,
+  "batch_size": 256,
+  "num_workers": 2,
+  "widths": [
+   64,
+   128,
+   256
+  ],
+  "learning_rate": 0.1,
+  "weight_decay": 0.0005,
+  "amp": true,
+  "data": "pil"
+ },
+ "runs": [
+  {
+   "name": "g1_tensor_w2_s0",
+   "seed": 0,
+   "set": {
+    "data": "tensor",
+    "num_workers": 2
+   }
+  },
+  {
+   "name": "g1_gpu_w0_s0",
+   "seed": 0,
+   "set": {
+    "data": "gpu",
+    "num_workers": 0
+   }
+  },
+  {
+   "name": "g2_gpu_w0_s0",
+   "seed": 0,
+   "set": {
+    "model": "fast",
+    "epochs": 10,
+    "batch_size": 1000,
+    "num_workers": 0,
+    "widths": [
+     64,
+     256,
+     512
+    ],
+    "logit_scale": 0.2222,
+    "whiten": true,
+    "schedule": "linear_step",
+    "learning_rate": 1.465,
+    "weight_decay": 0.00133,
+    "momentum": 0.85,
+    "bias_lr_scale": 64.0,
+    "label_smoothing": 0.2,
+    "tta": 1,
+    "channels_last": true,
+    "amp": true,
+    "data": "gpu",
+    "lookahead": true,
+    "translate": 2
+   }
+  },
+  {
+   "name": "g2_tensor_w2_s0",
+   "seed": 0,
+   "set": {
+    "model": "fast",
+    "epochs": 10,
+    "batch_size": 1000,
+    "num_workers": 2,
+    "widths": [
+     64,
+     256,
+     512
+    ],
+    "logit_scale": 0.2222,
+    "whiten": true,
+    "schedule": "linear_step",
+    "learning_rate": 1.465,
+    "weight_decay": 0.00133,
+    "momentum": 0.85,
+    "bias_lr_scale": 64.0,
+    "label_smoothing": 0.2,
+    "tta": 1,
+    "channels_last": true,
+    "amp": true,
+    "data": "tensor",
+    "lookahead": true,
+    "translate": 2
+   }
+  },
+  {
+   "name": "g2_tensor_w4_s0",
+   "seed": 0,
+   "set": {
+    "model": "fast",
+    "epochs": 10,
+    "batch_size": 1000,
+    "num_workers": 4,
+    "widths": [
+     64,
+     256,
+     512
+    ],
+    "logit_scale": 0.2222,
+    "whiten": true,
+    "schedule": "linear_step",
+    "learning_rate": 1.465,
+    "weight_decay": 0.00133,
+    "momentum": 0.85,
+    "bias_lr_scale": 64.0,
+    "label_smoothing": 0.2,
+    "tta": 1,
+    "channels_last": true,
+    "amp": true,
+    "data": "tensor",
+    "lookahead": true,
+    "translate": 2
+   }
+  },
+  {
+   "name": "g1_gpu_w0_s1",
+   "seed": 1,
+   "set": {
+    "data": "gpu",
+    "num_workers": 0
+   }
+  },
+  {
+   "name": "g1_tensor_w2_s1",
+   "seed": 1,
+   "set": {
+    "data": "tensor",
+    "num_workers": 2
+   }
+  },
+  {
+   "name": "g2_tensor_w2_s1",
+   "seed": 1,
+   "set": {
+    "model": "fast",
+    "epochs": 10,
+    "batch_size": 1000,
+    "num_workers": 2,
+    "widths": [
+     64,
+     256,
+     512
+    ],
+    "logit_scale": 0.2222,
+    "whiten": true,
+    "schedule": "linear_step",
+    "learning_rate": 1.465,
+    "weight_decay": 0.00133,
+    "momentum": 0.85,
+    "bias_lr_scale": 64.0,
+    "label_smoothing": 0.2,
+    "tta": 1,
+    "channels_last": true,
+    "amp": true,
+    "data": "tensor",
+    "lookahead": true,
+    "translate": 2
+   }
+  },
+  {
+   "name": "g2_tensor_w4_s1",
+   "seed": 1,
+   "set": {
+    "model": "fast",
+    "epochs": 10,
+    "batch_size": 1000,
+    "num_workers": 4,
+    "widths": [
+     64,
+     256,
+     512
+    ],
+    "logit_scale": 0.2222,
+    "whiten": true,
+    "schedule": "linear_step",
+    "learning_rate": 1.465,
+    "weight_decay": 0.00133,
+    "momentum": 0.85,
+    "bias_lr_scale": 64.0,
+    "label_smoothing": 0.2,
+    "tta": 1,
+    "channels_last": true,
+    "amp": true,
+    "data": "tensor",
+    "lookahead": true,
+    "translate": 2
+   }
+  },
+  {
+   "name": "g2_gpu_w0_s1",
+   "seed": 1,
+   "set": {
+    "model": "fast",
+    "epochs": 10,
+    "batch_size": 1000,
+    "num_workers": 0,
+    "widths": [
+     64,
+     256,
+     512
+    ],
+    "logit_scale": 0.2222,
+    "whiten": true,
+    "schedule": "linear_step",
+    "learning_rate": 1.465,
+    "weight_decay": 0.00133,
+    "momentum": 0.85,
+    "bias_lr_scale": 64.0,
+    "label_smoothing": 0.2,
+    "tta": 1,
+    "channels_last": true,
+    "amp": true,
+    "data": "gpu",
+    "lookahead": true,
+    "translate": 2
+   }
+  },
+  {
+   "name": "g1_tensor_w2_s2",
+   "seed": 2,
+   "set": {
+    "data": "tensor",
+    "num_workers": 2
+   }
+  },
+  {
+   "name": "g1_gpu_w0_s2",
+   "seed": 2,
+   "set": {
+    "data": "gpu",
+    "num_workers": 0
+   }
+  },
+  {
+   "name": "g2_tensor_w4_s2",
+   "seed": 2,
+   "set": {
+    "model": "fast",
+    "epochs": 10,
+    "batch_size": 1000,
+    "num_workers": 4,
+    "widths": [
+     64,
+     256,
+     512
+    ],
+    "logit_scale": 0.2222,
+    "whiten": true,
+    "schedule": "linear_step",
+    "learning_rate": 1.465,
+    "weight_decay": 0.00133,
+    "momentum": 0.85,
+    "bias_lr_scale": 64.0,
+    "label_smoothing": 0.2,
+    "tta": 1,
+    "channels_last": true,
+    "amp": true,
+    "data": "tensor",
+    "lookahead": true,
+    "translate": 2
+   }
+  },
+  {
+   "name": "g2_gpu_w0_s2",
+   "seed": 2,
+   "set": {
+    "model": "fast",
+    "epochs": 10,
+    "batch_size": 1000,
+    "num_workers": 0,
+    "widths": [
+     64,
+     256,
+     512
+    ],
+    "logit_scale": 0.2222,
+    "whiten": true,
+    "schedule": "linear_step",
+    "learning_rate": 1.465,
+    "weight_decay": 0.00133,
+    "momentum": 0.85,
+    "bias_lr_scale": 64.0,
+    "label_smoothing": 0.2,
+    "tta": 1,
+    "channels_last": true,
+    "amp": true,
+    "data": "gpu",
+    "lookahead": true,
+    "translate": 2
+   }
+  },
+  {
+   "name": "g2_tensor_w2_s2",
+   "seed": 2,
+   "set": {
+    "model": "fast",
+    "epochs": 10,
+    "batch_size": 1000,
+    "num_workers": 2,
+    "widths": [
+     64,
+     256,
+     512
+    ],
+    "logit_scale": 0.2222,
+    "whiten": true,
+    "schedule": "linear_step",
+    "learning_rate": 1.465,
+    "weight_decay": 0.00133,
+    "momentum": 0.85,
+    "bias_lr_scale": 64.0,
+    "label_smoothing": 0.2,
+    "tta": 1,
+    "channels_last": true,
+    "amp": true,
+    "data": "tensor",
+    "lookahead": true,
+    "translate": 2
+   }
+  }
+ ],
+ "profile": {
+  "g1_pil_w2": {},
+  "g1_tensor_w2": {
+   "data": "tensor",
+   "num_workers": 2
+  },
+  "g1_gpu_w0": {
+   "data": "gpu",
+   "num_workers": 0
+  },
+  "g2_gpu_w0": {
+   "model": "fast",
+   "epochs": 10,
+   "batch_size": 1000,
+   "num_workers": 0,
+   "widths": [
+    64,
+    256,
+    512
+   ],
+   "logit_scale": 0.2222,
+   "whiten": true,
+   "schedule": "linear_step",
+   "learning_rate": 1.465,
+   "weight_decay": 0.00133,
+   "momentum": 0.85,
+   "bias_lr_scale": 64.0,
+   "label_smoothing": 0.2,
+   "tta": 1,
+   "channels_last": true,
+   "amp": true,
+   "data": "gpu",
+   "lookahead": true,
+   "translate": 2
+  },
+  "g2_tensor_w2": {
+   "model": "fast",
+   "epochs": 10,
+   "batch_size": 1000,
+   "num_workers": 2,
+   "widths": [
+    64,
+    256,
+    512
+   ],
+   "logit_scale": 0.2222,
+   "whiten": true,
+   "schedule": "linear_step",
+   "learning_rate": 1.465,
+   "weight_decay": 0.00133,
+   "momentum": 0.85,
+   "bias_lr_scale": 64.0,
+   "label_smoothing": 0.2,
+   "tta": 1,
+   "channels_last": true,
+   "amp": true,
+   "data": "tensor",
+   "lookahead": true,
+   "translate": 2
+  },
+  "g2_tensor_w4": {
+   "model": "fast",
+   "epochs": 10,
+   "batch_size": 1000,
+   "num_workers": 4,
+   "widths": [
+    64,
+    256,
+    512
+   ],
+   "logit_scale": 0.2222,
+   "whiten": true,
+   "schedule": "linear_step",
+   "learning_rate": 1.465,
+   "weight_decay": 0.00133,
+   "momentum": 0.85,
+   "bias_lr_scale": 64.0,
+   "label_smoothing": 0.2,
+   "tta": 1,
+   "channels_last": true,
+   "amp": true,
+   "data": "tensor",
+   "lookahead": true,
+   "translate": 2
+  }
+ }
+}

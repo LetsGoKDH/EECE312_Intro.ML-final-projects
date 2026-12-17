@@ -1,0 +1,846 @@
+{
+ "name": "u1",
+ "seed": 0,
+ "base": {
+  "model": "fast",
+  "epochs": 10,
+  "batch_size": 1000,
+  "num_workers": 0,
+  "widths": [
+   64,
+   256,
+   512
+  ],
+  "logit_scale": 0.2222,
+  "whiten": true,
+  "schedule": "linear_step",
+  "learning_rate": 1.465,
+  "weight_decay": 0.00133,
+  "momentum": 0.85,
+  "bias_lr_scale": 1.0,
+  "label_smoothing": 0.2,
+  "tta": 1,
+  "channels_last": true,
+  "amp": true,
+  "data": "gpu",
+  "lookahead": true,
+  "translate": 2
+ },
+ "runs": [
+  {
+   "name": "snet_e10",
+   "seed": 0,
+   "set": {
+    "widths": [
+     64,
+     256,
+     768
+    ],
+    "depths": [
+     3,
+     3,
+     3
+    ],
+    "first_kernels": [
+     3,
+     3,
+     2
+    ],
+    "global_pool": "maxmean",
+    "bn_momentum": 0.5,
+    "pairs": [
+     [
+      [
+       1,
+       64
+      ],
+      [
+       1,
+       64
+      ]
+     ],
+     [
+      [
+       3,
+       192
+      ],
+      [
+       1,
+       256
+      ]
+     ],
+     [
+      [
+       3,
+       512
+      ],
+      [
+       3,
+       768
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "name": "snet_e12",
+   "seed": 0,
+   "set": {
+    "widths": [
+     64,
+     256,
+     768
+    ],
+    "depths": [
+     3,
+     3,
+     3
+    ],
+    "first_kernels": [
+     3,
+     3,
+     2
+    ],
+    "global_pool": "maxmean",
+    "bn_momentum": 0.5,
+    "pairs": [
+     [
+      [
+       1,
+       64
+      ],
+      [
+       1,
+       64
+      ]
+     ],
+     [
+      [
+       3,
+       192
+      ],
+      [
+       1,
+       256
+      ]
+     ],
+     [
+      [
+       3,
+       512
+      ],
+      [
+       3,
+       768
+      ]
+     ]
+    ],
+    "epochs": 12
+   }
+  },
+  {
+   "name": "snet_e14",
+   "seed": 0,
+   "set": {
+    "widths": [
+     64,
+     256,
+     768
+    ],
+    "depths": [
+     3,
+     3,
+     3
+    ],
+    "first_kernels": [
+     3,
+     3,
+     2
+    ],
+    "global_pool": "maxmean",
+    "bn_momentum": 0.5,
+    "pairs": [
+     [
+      [
+       1,
+       64
+      ],
+      [
+       1,
+       64
+      ]
+     ],
+     [
+      [
+       3,
+       192
+      ],
+      [
+       1,
+       256
+      ]
+     ],
+     [
+      [
+       3,
+       512
+      ],
+      [
+       3,
+       768
+      ]
+     ]
+    ],
+    "epochs": 14
+   }
+  },
+  {
+   "name": "sfull_e12",
+   "seed": 0,
+   "set": {
+    "widths": [
+     64,
+     256,
+     768
+    ],
+    "depths": [
+     3,
+     3,
+     3
+    ],
+    "first_kernels": [
+     3,
+     3,
+     2
+    ],
+    "global_pool": "maxmean",
+    "bn_momentum": 0.5,
+    "pairs": [
+     [
+      [
+       1,
+       64
+      ],
+      [
+       1,
+       64
+      ]
+     ],
+     [
+      [
+       3,
+       192
+      ],
+      [
+       1,
+       256
+      ]
+     ],
+     [
+      [
+       3,
+       512
+      ],
+      [
+       3,
+       768
+      ]
+     ]
+    ],
+    "label_smoothing": 0.25,
+    "logit_scale": 0.1389,
+    "bias_lr_scale": 32.0,
+    "weight_decay": 0.00148,
+    "color_jitter": [
+     0.1,
+     0.2
+    ],
+    "epochs": 12,
+    "freeze_early": [
+     0,
+     0.25
+    ]
+   }
+  },
+  {
+   "name": "sfull_res_e12_s0",
+   "seed": 0,
+   "set": {
+    "widths": [
+     64,
+     256,
+     768
+    ],
+    "depths": [
+     3,
+     3,
+     3
+    ],
+    "first_kernels": [
+     3,
+     3,
+     2
+    ],
+    "global_pool": "maxmean",
+    "bn_momentum": 0.5,
+    "pairs": [
+     [
+      [
+       1,
+       64
+      ],
+      [
+       1,
+       64
+      ]
+     ],
+     [
+      [
+       3,
+       192
+      ],
+      [
+       1,
+       256
+      ]
+     ],
+     [
+      [
+       3,
+       512
+      ],
+      [
+       3,
+       768
+      ]
+     ]
+    ],
+    "label_smoothing": 0.25,
+    "logit_scale": 0.1389,
+    "bias_lr_scale": 32.0,
+    "weight_decay": 0.00148,
+    "color_jitter": [
+     0.1,
+     0.2
+    ],
+    "epochs": 12,
+    "freeze_early": [
+     0,
+     0.25
+    ],
+    "low_res": [
+     [
+      20,
+      0.15
+     ],
+     [
+      24,
+      0.5
+     ]
+    ]
+   }
+  },
+  {
+   "name": "sfull_res_e12_s1",
+   "seed": 1,
+   "set": {
+    "widths": [
+     64,
+     256,
+     768
+    ],
+    "depths": [
+     3,
+     3,
+     3
+    ],
+    "first_kernels": [
+     3,
+     3,
+     2
+    ],
+    "global_pool": "maxmean",
+    "bn_momentum": 0.5,
+    "pairs": [
+     [
+      [
+       1,
+       64
+      ],
+      [
+       1,
+       64
+      ]
+     ],
+     [
+      [
+       3,
+       192
+      ],
+      [
+       1,
+       256
+      ]
+     ],
+     [
+      [
+       3,
+       512
+      ],
+      [
+       3,
+       768
+      ]
+     ]
+    ],
+    "label_smoothing": 0.25,
+    "logit_scale": 0.1389,
+    "bias_lr_scale": 32.0,
+    "weight_decay": 0.00148,
+    "color_jitter": [
+     0.1,
+     0.2
+    ],
+    "epochs": 12,
+    "freeze_early": [
+     0,
+     0.25
+    ],
+    "low_res": [
+     [
+      20,
+      0.15
+     ],
+     [
+      24,
+      0.5
+     ]
+    ]
+   }
+  },
+  {
+   "name": "sfull_res_e16",
+   "seed": 0,
+   "set": {
+    "widths": [
+     64,
+     256,
+     768
+    ],
+    "depths": [
+     3,
+     3,
+     3
+    ],
+    "first_kernels": [
+     3,
+     3,
+     2
+    ],
+    "global_pool": "maxmean",
+    "bn_momentum": 0.5,
+    "pairs": [
+     [
+      [
+       1,
+       64
+      ],
+      [
+       1,
+       64
+      ]
+     ],
+     [
+      [
+       3,
+       192
+      ],
+      [
+       1,
+       256
+      ]
+     ],
+     [
+      [
+       3,
+       512
+      ],
+      [
+       3,
+       768
+      ]
+     ]
+    ],
+    "label_smoothing": 0.25,
+    "logit_scale": 0.1389,
+    "bias_lr_scale": 32.0,
+    "weight_decay": 0.00148,
+    "color_jitter": [
+     0.1,
+     0.2
+    ],
+    "epochs": 16,
+    "freeze_early": [
+     0,
+     0.188
+    ],
+    "low_res": [
+     [
+      20,
+      0.15
+     ],
+     [
+      24,
+      0.5
+     ]
+    ]
+   }
+  },
+  {
+   "name": "base_max",
+   "seed": 0,
+   "set": {
+    "global_pool": "max"
+   }
+  },
+  {
+   "name": "base_maxmean",
+   "seed": 0,
+   "set": {
+    "global_pool": "maxmean"
+   }
+  },
+  {
+   "name": "base_jitter",
+   "seed": 0,
+   "set": {
+    "color_jitter": [
+     0.1,
+     0.2
+    ]
+   }
+  },
+  {
+   "name": "base_smooth0.25",
+   "seed": 0,
+   "set": {
+    "label_smoothing": 0.25
+   }
+  },
+  {
+   "name": "base_bn0.5",
+   "seed": 0,
+   "set": {
+    "bn_momentum": 0.5
+   }
+  },
+  {
+   "name": "muon_hybrid",
+   "seed": 0,
+   "set": {
+    "optimizer": "muon"
+   }
+  },
+  {
+   "name": "muon_hybrid_lr0.12",
+   "seed": 0,
+   "set": {
+    "optimizer": "muon",
+    "muon_lr": 0.12
+   }
+  },
+  {
+   "name": "muon_ref",
+   "seed": 0,
+   "set": {
+    "optimizer": "muon",
+    "muon_lr": 0.205,
+    "muon_momentum": 0.655,
+    "unit_head": true,
+    "logit_scale": 0.001953,
+    "learning_rate": 541.5,
+    "bias_lr_scale": 0.10582,
+    "weight_decay": 1.92e-06
+   }
+  },
+  {
+   "name": "muon_ref_no_lookahead",
+   "seed": 0,
+   "set": {
+    "optimizer": "muon",
+    "muon_lr": 0.205,
+    "muon_momentum": 0.655,
+    "unit_head": true,
+    "logit_scale": 0.001953,
+    "learning_rate": 541.5,
+    "bias_lr_scale": 0.10582,
+    "weight_decay": 1.92e-06,
+    "lookahead": false
+   }
+  },
+  {
+   "name": "muon_ref_e8",
+   "seed": 0,
+   "set": {
+    "optimizer": "muon",
+    "muon_lr": 0.205,
+    "muon_momentum": 0.655,
+    "unit_head": true,
+    "logit_scale": 0.001953,
+    "learning_rate": 541.5,
+    "bias_lr_scale": 0.10582,
+    "weight_decay": 1.92e-06,
+    "epochs": 8
+   }
+  },
+  {
+   "name": "snet_muon_e12",
+   "seed": 0,
+   "set": {
+    "widths": [
+     64,
+     256,
+     768
+    ],
+    "depths": [
+     3,
+     3,
+     3
+    ],
+    "first_kernels": [
+     3,
+     3,
+     2
+    ],
+    "global_pool": "maxmean",
+    "bn_momentum": 0.5,
+    "pairs": [
+     [
+      [
+       1,
+       64
+      ],
+      [
+       1,
+       64
+      ]
+     ],
+     [
+      [
+       3,
+       192
+      ],
+      [
+       1,
+       256
+      ]
+     ],
+     [
+      [
+       3,
+       512
+      ],
+      [
+       3,
+       768
+      ]
+     ]
+    ],
+    "optimizer": "muon",
+    "muon_lr": 0.205,
+    "muon_momentum": 0.655,
+    "unit_head": true,
+    "logit_scale": 0.001302,
+    "learning_rate": 541.5,
+    "bias_lr_scale": 0.10582,
+    "weight_decay": 1.92e-06,
+    "epochs": 12
+   }
+  },
+  {
+   "name": "c_max_e3",
+   "seed": 0,
+   "set": {
+    "compile": true,
+    "global_pool": "max",
+    "epochs": 3
+   }
+  }
+ ],
+ "speed": {
+  "default": {},
+  "muon": {
+   "optimizer": "muon"
+  },
+  "snet": {
+   "widths": [
+    64,
+    256,
+    768
+   ],
+   "depths": [
+    3,
+    3,
+    3
+   ],
+   "first_kernels": [
+    3,
+    3,
+    2
+   ],
+   "global_pool": "maxmean",
+   "bn_momentum": 0.5,
+   "pairs": [
+    [
+     [
+      1,
+      64
+     ],
+     [
+      1,
+      64
+     ]
+    ],
+    [
+     [
+      3,
+      192
+     ],
+     [
+      1,
+      256
+     ]
+    ],
+    [
+     [
+      3,
+      512
+     ],
+     [
+      3,
+      768
+     ]
+    ]
+   ]
+  },
+  "snet_20": {
+   "widths": [
+    64,
+    256,
+    768
+   ],
+   "depths": [
+    3,
+    3,
+    3
+   ],
+   "first_kernels": [
+    3,
+    3,
+    2
+   ],
+   "global_pool": "maxmean",
+   "bn_momentum": 0.5,
+   "pairs": [
+    [
+     [
+      1,
+      64
+     ],
+     [
+      1,
+      64
+     ]
+    ],
+    [
+     [
+      3,
+      192
+     ],
+     [
+      1,
+      256
+     ]
+    ],
+    [
+     [
+      3,
+      512
+     ],
+     [
+      3,
+      768
+     ]
+    ]
+   ],
+   "low_res": [
+    20,
+    1.0
+   ]
+  },
+  "snet_24": {
+   "widths": [
+    64,
+    256,
+    768
+   ],
+   "depths": [
+    3,
+    3,
+    3
+   ],
+   "first_kernels": [
+    3,
+    3,
+    2
+   ],
+   "global_pool": "maxmean",
+   "bn_momentum": 0.5,
+   "pairs": [
+    [
+     [
+      1,
+      64
+     ],
+     [
+      1,
+      64
+     ]
+    ],
+    [
+     [
+      3,
+      192
+     ],
+     [
+      1,
+      256
+     ]
+    ],
+    [
+     [
+      3,
+      512
+     ],
+     [
+      3,
+      768
+     ]
+    ]
+   ],
+   "low_res": [
+    24,
+    1.0
+   ]
+  }
+ },
+ "probe": {
+  "compiled": {
+   "compile": true
+  },
+  "compiled_max": {
+   "compile": true,
+   "global_pool": "max"
+  }
+ }
+}

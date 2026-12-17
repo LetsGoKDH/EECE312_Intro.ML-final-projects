@@ -1,0 +1,287 @@
+{
+ "name": "v46",
+ "seed": 0,
+ "base": {
+  "model": "fast",
+  "epochs": 12,
+  "batch_size": 1000,
+  "num_workers": 0,
+  "widths": [
+   64,
+   256,
+   512
+  ],
+  "logit_scale": 0.1389,
+  "whiten": true,
+  "schedule": "linear_step",
+  "learning_rate": 1.465,
+  "weight_decay": 0.00148,
+  "momentum": 0.85,
+  "bias_lr_scale": 32.0,
+  "label_smoothing": 0.25,
+  "tta": 2,
+  "channels_last": true,
+  "amp": true,
+  "data": "gpu",
+  "lookahead": true,
+  "translate": 2,
+  "depths": [
+   3,
+   3,
+   3
+  ],
+  "first_kernels": [
+   3,
+   3,
+   2
+  ],
+  "global_pool": "maxmean",
+  "bn_momentum": 0.5,
+  "pairs": [
+   [
+    [
+     1,
+     64
+    ],
+    [
+     1,
+     64
+    ]
+   ],
+   [
+    [
+     3,
+     192
+    ],
+    [
+     1,
+     256
+    ]
+   ],
+   [
+    [
+     3,
+     384
+    ],
+    [
+     3,
+     512
+    ]
+   ]
+  ],
+  "color_jitter": [
+   0.1,
+   0.2
+  ],
+  "prefetch": true,
+  "fused": true,
+  "whiten_count": 1000,
+  "whiten_stride": 45,
+  "freeze_early": [
+   0,
+   0.25
+  ],
+  "low_res": [
+   [
+    20,
+    0.15
+   ],
+   [
+    24,
+    0.5
+   ]
+  ],
+  "whiten_eps": 0.01,
+  "pad_mode": "reflect",
+  "head_fit": "knn",
+  "head_pass": "plain",
+  "head_k": 5,
+  "head_temp": 0.2,
+  "head_mix": 2.0,
+  "head_pca": [
+   512,
+   true
+  ],
+  "tta_keep": 0.3,
+  "tta_flip_keep": 0.5,
+  "head_keep_bank": true
+ },
+ "runs": [
+  {
+   "name": "cur_s160",
+   "seed": 160,
+   "set": {}
+  },
+  {
+   "name": "new_s160",
+   "seed": 160,
+   "set": {
+    "learning_rate": 2.1975000000000002,
+    "bias_lr_scale": 16.0,
+    "head_pass": "both",
+    "head_hub": 0.5,
+    "head_hub_ref": 8
+   }
+  },
+  {
+   "name": "cur_s161",
+   "seed": 161,
+   "set": {}
+  },
+  {
+   "name": "new_s161",
+   "seed": 161,
+   "set": {
+    "learning_rate": 2.1975000000000002,
+    "bias_lr_scale": 16.0,
+    "head_pass": "both",
+    "head_hub": 0.5,
+    "head_hub_ref": 8
+   }
+  },
+  {
+   "name": "cur_s162",
+   "seed": 162,
+   "set": {}
+  },
+  {
+   "name": "new_s162",
+   "seed": 162,
+   "set": {
+    "learning_rate": 2.1975000000000002,
+    "bias_lr_scale": 16.0,
+    "head_pass": "both",
+    "head_hub": 0.5,
+    "head_hub_ref": 8
+   }
+  },
+  {
+   "name": "cur_s163",
+   "seed": 163,
+   "set": {}
+  },
+  {
+   "name": "new_s163",
+   "seed": 163,
+   "set": {
+    "learning_rate": 2.1975000000000002,
+    "bias_lr_scale": 16.0,
+    "head_pass": "both",
+    "head_hub": 0.5,
+    "head_hub_ref": 8
+   }
+  },
+  {
+   "name": "cur_s164",
+   "seed": 164,
+   "set": {}
+  },
+  {
+   "name": "new_s164",
+   "seed": 164,
+   "set": {
+    "learning_rate": 2.1975000000000002,
+    "bias_lr_scale": 16.0,
+    "head_pass": "both",
+    "head_hub": 0.5,
+    "head_hub_ref": 8
+   }
+  },
+  {
+   "name": "cur_s165",
+   "seed": 165,
+   "set": {}
+  },
+  {
+   "name": "new_s165",
+   "seed": 165,
+   "set": {
+    "learning_rate": 2.1975000000000002,
+    "bias_lr_scale": 16.0,
+    "head_pass": "both",
+    "head_hub": 0.5,
+    "head_hub_ref": 8
+   }
+  },
+  {
+   "name": "cur_s166",
+   "seed": 166,
+   "set": {}
+  },
+  {
+   "name": "new_s166",
+   "seed": 166,
+   "set": {
+    "learning_rate": 2.1975000000000002,
+    "bias_lr_scale": 16.0,
+    "head_pass": "both",
+    "head_hub": 0.5,
+    "head_hub_ref": 8
+   }
+  },
+  {
+   "name": "cur_s167",
+   "seed": 167,
+   "set": {}
+  },
+  {
+   "name": "new_s167",
+   "seed": 167,
+   "set": {
+    "learning_rate": 2.1975000000000002,
+    "bias_lr_scale": 16.0,
+    "head_pass": "both",
+    "head_hub": 0.5,
+    "head_hub_ref": 8
+   }
+  },
+  {
+   "name": "cur_s168",
+   "seed": 168,
+   "set": {}
+  },
+  {
+   "name": "new_s168",
+   "seed": 168,
+   "set": {
+    "learning_rate": 2.1975000000000002,
+    "bias_lr_scale": 16.0,
+    "head_pass": "both",
+    "head_hub": 0.5,
+    "head_hub_ref": 8
+   }
+  },
+  {
+   "name": "cur_s169",
+   "seed": 169,
+   "set": {}
+  },
+  {
+   "name": "new_s169",
+   "seed": 169,
+   "set": {
+    "learning_rate": 2.1975000000000002,
+    "bias_lr_scale": 16.0,
+    "head_pass": "both",
+    "head_hub": 0.5,
+    "head_hub_ref": 8
+   }
+  }
+ ],
+ "head_eval": {
+  "own": {
+   "head_own_bank": true
+  },
+  "nohub": {
+   "head_own_bank": true,
+   "head_hub": 0
+  },
+  "plain0": {
+   "head_hub": 0
+  },
+  "t03": {
+   "head_own_bank": true,
+   "head_temp": 0.3
+  }
+ }
+}

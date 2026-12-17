@@ -1,0 +1,514 @@
+{
+  "name": "ar3",
+  "seed": 0,
+  "base": {
+    "model": "fast",
+    "epochs": 12,
+    "batch_size": 1000,
+    "num_workers": 0,
+    "widths": [
+      64,
+      256,
+      512
+    ],
+    "logit_scale": 0.1389,
+    "whiten": true,
+    "schedule": "linear_step",
+    "learning_rate": 2.1975000000000002,
+    "weight_decay": 0.00148,
+    "momentum": 0.85,
+    "bias_lr_scale": 16.0,
+    "label_smoothing": 0.25,
+    "tta": 2,
+    "channels_last": true,
+    "amp": true,
+    "data": "gpu",
+    "lookahead": true,
+    "translate": 2,
+    "depths": [
+      3,
+      3,
+      3
+    ],
+    "first_kernels": [
+      3,
+      3,
+      2
+    ],
+    "global_pool": "maxmean",
+    "bn_momentum": 0.5,
+    "pairs": [
+      [
+        [
+          1,
+          64
+        ],
+        [
+          1,
+          64
+        ]
+      ],
+      [
+        [
+          3,
+          192
+        ],
+        [
+          1,
+          256
+        ]
+      ],
+      [
+        [
+          3,
+          384
+        ],
+        [
+          3,
+          512
+        ]
+      ]
+    ],
+    "color_jitter": [
+      0.1,
+      0.2
+    ],
+    "freeze_early": [
+      0,
+      0.25
+    ],
+    "low_res": [
+      [
+        20,
+        0.15
+      ],
+      [
+        24,
+        0.5
+      ]
+    ],
+    "whiten_count": 1000,
+    "whiten_stride": 45,
+    "knn_k": 5,
+    "knn_temperature": 0.3,
+    "knn_weight": 2.0,
+    "knn_hub": 0.5,
+    "tta_flip_share": 0.5,
+    "tta_shift_share": 0.3,
+    "prefetch": true,
+    "whiten_eps": 0.01,
+    "pad_mode": "reflect",
+    "head_fit": "knn",
+    "head_pass": "both",
+    "head_pca": [
+      512,
+      true
+    ],
+    "head_hub_ref": 8,
+    "head_k": 5,
+    "head_temp": 0.3,
+    "head_mix": 2.0,
+    "head_hub": 0.5,
+    "tta_flip_keep": 0.5,
+    "tta_keep": 0.3
+  },
+  "head_eval": {
+    "noknn": {
+      "head_fit": null
+    }
+  },
+  "runs": [
+    {
+      "name": "base_s920",
+      "seed": 920,
+      "set": {}
+    },
+    {
+      "name": "r1x2_s920",
+      "seed": 920,
+      "set": {
+        "extra_res": [
+          0
+        ]
+      }
+    },
+    {
+      "name": "r2x2_s920",
+      "seed": 920,
+      "set": {
+        "extra_res": [
+          1
+        ]
+      }
+    },
+    {
+      "name": "r3x2_s920",
+      "seed": 920,
+      "set": {
+        "extra_res": [
+          2
+        ]
+      }
+    },
+    {
+      "name": "r3x2_e10_s920",
+      "seed": 920,
+      "set": {
+        "extra_res": [
+          2
+        ],
+        "epochs": 10
+      }
+    },
+    {
+      "name": "mlp_s920",
+      "seed": 920,
+      "set": {
+        "mlp_head": true
+      }
+    },
+    {
+      "name": "r1x2_s921",
+      "seed": 921,
+      "set": {
+        "extra_res": [
+          0
+        ]
+      }
+    },
+    {
+      "name": "r2x2_s921",
+      "seed": 921,
+      "set": {
+        "extra_res": [
+          1
+        ]
+      }
+    },
+    {
+      "name": "r3x2_s921",
+      "seed": 921,
+      "set": {
+        "extra_res": [
+          2
+        ]
+      }
+    },
+    {
+      "name": "r3x2_e10_s921",
+      "seed": 921,
+      "set": {
+        "extra_res": [
+          2
+        ],
+        "epochs": 10
+      }
+    },
+    {
+      "name": "mlp_s921",
+      "seed": 921,
+      "set": {
+        "mlp_head": true
+      }
+    },
+    {
+      "name": "base_s921",
+      "seed": 921,
+      "set": {}
+    },
+    {
+      "name": "r2x2_s922",
+      "seed": 922,
+      "set": {
+        "extra_res": [
+          1
+        ]
+      }
+    },
+    {
+      "name": "r3x2_s922",
+      "seed": 922,
+      "set": {
+        "extra_res": [
+          2
+        ]
+      }
+    },
+    {
+      "name": "r3x2_e10_s922",
+      "seed": 922,
+      "set": {
+        "extra_res": [
+          2
+        ],
+        "epochs": 10
+      }
+    },
+    {
+      "name": "mlp_s922",
+      "seed": 922,
+      "set": {
+        "mlp_head": true
+      }
+    },
+    {
+      "name": "base_s922",
+      "seed": 922,
+      "set": {}
+    },
+    {
+      "name": "r1x2_s922",
+      "seed": 922,
+      "set": {
+        "extra_res": [
+          0
+        ]
+      }
+    },
+    {
+      "name": "r3x2_s923",
+      "seed": 923,
+      "set": {
+        "extra_res": [
+          2
+        ]
+      }
+    },
+    {
+      "name": "r3x2_e10_s923",
+      "seed": 923,
+      "set": {
+        "extra_res": [
+          2
+        ],
+        "epochs": 10
+      }
+    },
+    {
+      "name": "mlp_s923",
+      "seed": 923,
+      "set": {
+        "mlp_head": true
+      }
+    },
+    {
+      "name": "base_s923",
+      "seed": 923,
+      "set": {}
+    },
+    {
+      "name": "r1x2_s923",
+      "seed": 923,
+      "set": {
+        "extra_res": [
+          0
+        ]
+      }
+    },
+    {
+      "name": "r2x2_s923",
+      "seed": 923,
+      "set": {
+        "extra_res": [
+          1
+        ]
+      }
+    },
+    {
+      "name": "r3x2_e10_s924",
+      "seed": 924,
+      "set": {
+        "extra_res": [
+          2
+        ],
+        "epochs": 10
+      }
+    },
+    {
+      "name": "mlp_s924",
+      "seed": 924,
+      "set": {
+        "mlp_head": true
+      }
+    },
+    {
+      "name": "base_s924",
+      "seed": 924,
+      "set": {}
+    },
+    {
+      "name": "r1x2_s924",
+      "seed": 924,
+      "set": {
+        "extra_res": [
+          0
+        ]
+      }
+    },
+    {
+      "name": "r2x2_s924",
+      "seed": 924,
+      "set": {
+        "extra_res": [
+          1
+        ]
+      }
+    },
+    {
+      "name": "r3x2_s924",
+      "seed": 924,
+      "set": {
+        "extra_res": [
+          2
+        ]
+      }
+    },
+    {
+      "name": "mlp_s925",
+      "seed": 925,
+      "set": {
+        "mlp_head": true
+      }
+    },
+    {
+      "name": "base_s925",
+      "seed": 925,
+      "set": {}
+    },
+    {
+      "name": "r1x2_s925",
+      "seed": 925,
+      "set": {
+        "extra_res": [
+          0
+        ]
+      }
+    },
+    {
+      "name": "r2x2_s925",
+      "seed": 925,
+      "set": {
+        "extra_res": [
+          1
+        ]
+      }
+    },
+    {
+      "name": "r3x2_s925",
+      "seed": 925,
+      "set": {
+        "extra_res": [
+          2
+        ]
+      }
+    },
+    {
+      "name": "r3x2_e10_s925",
+      "seed": 925,
+      "set": {
+        "extra_res": [
+          2
+        ],
+        "epochs": 10
+      }
+    },
+    {
+      "name": "base_s926",
+      "seed": 926,
+      "set": {}
+    },
+    {
+      "name": "r1x2_s926",
+      "seed": 926,
+      "set": {
+        "extra_res": [
+          0
+        ]
+      }
+    },
+    {
+      "name": "r2x2_s926",
+      "seed": 926,
+      "set": {
+        "extra_res": [
+          1
+        ]
+      }
+    },
+    {
+      "name": "r3x2_s926",
+      "seed": 926,
+      "set": {
+        "extra_res": [
+          2
+        ]
+      }
+    },
+    {
+      "name": "r3x2_e10_s926",
+      "seed": 926,
+      "set": {
+        "extra_res": [
+          2
+        ],
+        "epochs": 10
+      }
+    },
+    {
+      "name": "mlp_s926",
+      "seed": 926,
+      "set": {
+        "mlp_head": true
+      }
+    },
+    {
+      "name": "r1x2_s927",
+      "seed": 927,
+      "set": {
+        "extra_res": [
+          0
+        ]
+      }
+    },
+    {
+      "name": "r2x2_s927",
+      "seed": 927,
+      "set": {
+        "extra_res": [
+          1
+        ]
+      }
+    },
+    {
+      "name": "r3x2_s927",
+      "seed": 927,
+      "set": {
+        "extra_res": [
+          2
+        ]
+      }
+    },
+    {
+      "name": "r3x2_e10_s927",
+      "seed": 927,
+      "set": {
+        "extra_res": [
+          2
+        ],
+        "epochs": 10
+      }
+    },
+    {
+      "name": "mlp_s927",
+      "seed": 927,
+      "set": {
+        "mlp_head": true
+      }
+    },
+    {
+      "name": "base_s927",
+      "seed": 927,
+      "set": {}
+    }
+  ]
+}

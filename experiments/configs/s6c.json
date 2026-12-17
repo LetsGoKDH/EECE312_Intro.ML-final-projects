@@ -1,0 +1,155 @@
+{
+ "name": "s6c",
+ "seed": 0,
+ "base": {
+  "model": "fast",
+  "epochs": 10,
+  "batch_size": 1000,
+  "num_workers": 0,
+  "widths": [
+   64,
+   256,
+   512
+  ],
+  "logit_scale": 0.2222,
+  "whiten": true,
+  "schedule": "linear_step",
+  "learning_rate": 1.465,
+  "weight_decay": 0.00133,
+  "momentum": 0.85,
+  "bias_lr_scale": 1.0,
+  "label_smoothing": 0.2,
+  "tta": 1,
+  "channels_last": true,
+  "amp": true,
+  "data": "gpu",
+  "lookahead": true,
+  "translate": 2
+ },
+ "dump_base": true,
+ "runs": [
+  {
+   "name": "e10_s5",
+   "seed": 5,
+   "set": {}
+  },
+  {
+   "name": "e10_s6",
+   "seed": 6,
+   "set": {}
+  },
+  {
+   "name": "e10_s7",
+   "seed": 7,
+   "set": {}
+  },
+  {
+   "name": "e10_s8",
+   "seed": 8,
+   "set": {}
+  },
+  {
+   "name": "e10_s9",
+   "seed": 9,
+   "set": {}
+  },
+  {
+   "name": "e13_s2",
+   "seed": 2,
+   "set": {
+    "epochs": 13
+   }
+  },
+  {
+   "name": "e13_s3",
+   "seed": 3,
+   "set": {
+    "epochs": 13
+   }
+  },
+  {
+   "name": "e13_s4",
+   "seed": 4,
+   "set": {
+    "epochs": 13
+   }
+  },
+  {
+   "name": "e16_s2",
+   "seed": 2,
+   "set": {
+    "epochs": 16
+   }
+  },
+  {
+   "name": "e16_s3",
+   "seed": 3,
+   "set": {
+    "epochs": 16
+   }
+  },
+  {
+   "name": "e16_s4",
+   "seed": 4,
+   "set": {
+    "epochs": 16
+   }
+  },
+  {
+   "name": "e16_dump_s0",
+   "seed": 0,
+   "set": {
+    "epochs": 16
+   },
+   "dump": true
+  },
+  {
+   "name": "e16_lr1.5_s0",
+   "seed": 0,
+   "set": {
+    "epochs": 16,
+    "learning_rate": 2.1975000000000002
+   }
+  },
+  {
+   "name": "e16_lr1.5_s1",
+   "seed": 1,
+   "set": {
+    "epochs": 16,
+    "learning_rate": 2.1975000000000002
+   }
+  },
+  {
+   "name": "e16_lr1.5_s2",
+   "seed": 2,
+   "set": {
+    "epochs": 16,
+    "learning_rate": 2.1975000000000002
+   }
+  },
+  {
+   "name": "e10_lr0.67_s0",
+   "seed": 0,
+   "set": {
+    "learning_rate": 0.9766666666666667
+   }
+  },
+  {
+   "name": "e10_lr0.67_s1",
+   "seed": 1,
+   "set": {
+    "learning_rate": 0.9766666666666667
+   }
+  },
+  {
+   "name": "e10_lr0.67_s2",
+   "seed": 2,
+   "set": {
+    "learning_rate": 0.9766666666666667
+   }
+  }
+ ],
+ "steps": {
+  "final": {}
+ }
+}

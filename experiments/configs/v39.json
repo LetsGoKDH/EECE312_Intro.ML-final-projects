@@ -1,0 +1,187 @@
+{
+ "name": "v39",
+ "seed": 0,
+ "base": {
+  "model": "fast",
+  "epochs": 12,
+  "batch_size": 1000,
+  "num_workers": 0,
+  "widths": [
+   64,
+   256,
+   512
+  ],
+  "logit_scale": 0.1389,
+  "whiten": true,
+  "schedule": "linear_step",
+  "learning_rate": 2.1975000000000002,
+  "weight_decay": 0.00148,
+  "momentum": 0.85,
+  "bias_lr_scale": 32.0,
+  "label_smoothing": 0.25,
+  "tta": 2,
+  "channels_last": true,
+  "amp": true,
+  "data": "gpu",
+  "lookahead": true,
+  "translate": 2,
+  "depths": [
+   3,
+   3,
+   3
+  ],
+  "first_kernels": [
+   3,
+   3,
+   2
+  ],
+  "global_pool": "maxmean",
+  "bn_momentum": 0.5,
+  "pairs": [
+   [
+    [
+     1,
+     64
+    ],
+    [
+     1,
+     64
+    ]
+   ],
+   [
+    [
+     3,
+     192
+    ],
+    [
+     1,
+     256
+    ]
+   ],
+   [
+    [
+     3,
+     384
+    ],
+    [
+     3,
+     512
+    ]
+   ]
+  ],
+  "color_jitter": [
+   0.1,
+   0.2
+  ],
+  "prefetch": true,
+  "fused": true,
+  "whiten_count": 1000,
+  "whiten_stride": 45,
+  "freeze_early": [
+   0,
+   0.25
+  ],
+  "low_res": [
+   [
+    20,
+    0.15
+   ],
+   [
+    24,
+    0.5
+   ]
+  ],
+  "whiten_eps": 0.01,
+  "pad_mode": "reflect",
+  "head_fit": "knn",
+  "head_pass": "both",
+  "head_k": 5,
+  "head_temp": 0.2,
+  "head_mix": 2.0,
+  "head_pca": [
+   512,
+   true
+  ],
+  "tta_keep": 0.3,
+  "tta_flip_keep": 0.5
+ },
+ "runs": [
+  {
+   "name": "both_s102",
+   "seed": 102,
+   "set": {}
+  },
+  {
+   "name": "both_s103",
+   "seed": 103,
+   "set": {}
+  },
+  {
+   "name": "both_s104",
+   "seed": 104,
+   "set": {}
+  },
+  {
+   "name": "both_s105",
+   "seed": 105,
+   "set": {}
+  },
+  {
+   "name": "both_s106",
+   "seed": 106,
+   "set": {}
+  },
+  {
+   "name": "both_s107",
+   "seed": 107,
+   "set": {}
+  },
+  {
+   "name": "both_s108",
+   "seed": 108,
+   "set": {}
+  },
+  {
+   "name": "both_s109",
+   "seed": 109,
+   "set": {}
+  }
+ ],
+ "head_eval": {
+  "plain": {},
+  "noknn": {
+   "head_fit": null
+  },
+  "fb_k5": {
+   "head_flip_bank": true
+  },
+  "fb_k3": {
+   "head_flip_bank": true,
+   "head_k": 3
+  },
+  "fb_k7": {
+   "head_flip_bank": true,
+   "head_k": 7
+  },
+  "fb_k10": {
+   "head_flip_bank": true,
+   "head_k": 10
+  },
+  "fb_t015": {
+   "head_flip_bank": true,
+   "head_temp": 0.15
+  },
+  "fb_t03": {
+   "head_flip_bank": true,
+   "head_temp": 0.3
+  },
+  "fb_mix15": {
+   "head_flip_bank": true,
+   "head_mix": 1.5
+  },
+  "fb_mix3": {
+   "head_flip_bank": true,
+   "head_mix": 3.0
+  }
+ }
+}

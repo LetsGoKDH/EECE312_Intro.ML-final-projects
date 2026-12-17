@@ -1,0 +1,18 @@
+{"name": "s2", "seed": 0,
+ "base": {"model": "fast", "epochs": 12, "batch_size": 1000, "num_workers": 0, "widths": [64, 256, 256],
+          "logit_scale": 0.1111, "whiten": true, "schedule": "linear_step", "learning_rate": 1.465,
+          "weight_decay": 0.00133, "momentum": 0.85, "bias_lr_scale": 64.0, "label_smoothing": 0.2,
+          "tta": 1, "channels_last": true, "amp": true, "data": "gpu"},
+ "runs": [
+  {"name": "fast_e8", "seed": 0, "set": {"epochs": 8}},
+  {"name": "fast_e16", "seed": 0, "set": {"epochs": 16}},
+  {"name": "fast_lr_half", "seed": 0, "set": {"learning_rate": 0.7325}},
+  {"name": "fast_lr_double", "seed": 0, "set": {"learning_rate": 2.93}},
+  {"name": "fast_bs500", "seed": 0, "set": {"batch_size": 500, "learning_rate": 0.7325}},
+  {"name": "fast_no_cl", "seed": 0, "set": {"channels_last": false}},
+  {"name": "simple_e8", "seed": 0, "set": {"model": "simple", "whiten": false, "schedule": "cosine_epoch", "widths": [64, 128, 256], "batch_size": 250, "learning_rate": 0.1, "weight_decay": 0.0005, "tta": 0, "channels_last": false, "epochs": 8}},
+  {"name": "simple_e12", "seed": 0, "set": {"model": "simple", "whiten": false, "schedule": "cosine_epoch", "widths": [64, 128, 256], "batch_size": 250, "learning_rate": 0.1, "weight_decay": 0.0005, "tta": 0, "channels_last": false, "epochs": 12}},
+  {"name": "simple_e16", "seed": 0, "set": {"model": "simple", "whiten": false, "schedule": "cosine_epoch", "widths": [64, 128, 256], "batch_size": 250, "learning_rate": 0.1, "weight_decay": 0.0005, "tta": 0, "channels_last": false, "epochs": 16}},
+  {"name": "fast_e12_repeat", "seed": 0, "set": {}}
+ ],
+ "profile": {"fast": {}}}

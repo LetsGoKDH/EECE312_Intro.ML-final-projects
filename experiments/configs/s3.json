@@ -1,0 +1,145 @@
+{
+ "name": "s3",
+ "seed": 0,
+ "base": {
+  "model": "fast",
+  "epochs": 10,
+  "batch_size": 1000,
+  "num_workers": 0,
+  "widths": [
+   64,
+   256,
+   256
+  ],
+  "logit_scale": 0.1111,
+  "whiten": true,
+  "schedule": "linear_step",
+  "learning_rate": 1.465,
+  "weight_decay": 0.00133,
+  "momentum": 0.85,
+  "bias_lr_scale": 64.0,
+  "label_smoothing": 0.2,
+  "tta": 1,
+  "channels_last": true,
+  "amp": true,
+  "data": "gpu"
+ },
+ "runs": [
+  {
+   "name": "w64_256_384_e10",
+   "seed": 0,
+   "set": {
+    "widths": [
+     64,
+     256,
+     384
+    ],
+    "epochs": 10
+   }
+  },
+  {
+   "name": "w64_256_512_e10",
+   "seed": 0,
+   "set": {
+    "widths": [
+     64,
+     256,
+     512
+    ],
+    "epochs": 10
+   }
+  },
+  {
+   "name": "w64_384_384_e10",
+   "seed": 0,
+   "set": {
+    "widths": [
+     64,
+     384,
+     384
+    ],
+    "epochs": 10
+   }
+  },
+  {
+   "name": "w128_384_384_e10",
+   "seed": 0,
+   "set": {
+    "widths": [
+     128,
+     384,
+     384
+    ],
+    "epochs": 10
+   }
+  },
+  {
+   "name": "w64_256_256_e16",
+   "seed": 0,
+   "set": {
+    "widths": [
+     64,
+     256,
+     256
+    ],
+    "epochs": 16
+   }
+  },
+  {
+   "name": "w64_256_384_e16",
+   "seed": 0,
+   "set": {
+    "widths": [
+     64,
+     256,
+     384
+    ],
+    "epochs": 16
+   }
+  },
+  {
+   "name": "w64_256_512_e16",
+   "seed": 0,
+   "set": {
+    "widths": [
+     64,
+     256,
+     512
+    ],
+    "epochs": 16
+   }
+  },
+  {
+   "name": "w64_384_384_e16",
+   "seed": 0,
+   "set": {
+    "widths": [
+     64,
+     384,
+     384
+    ],
+    "epochs": 16
+   }
+  },
+  {
+   "name": "w128_384_384_e16",
+   "seed": 0,
+   "set": {
+    "widths": [
+     128,
+     384,
+     384
+    ],
+    "epochs": 16
+   }
+  },
+  {
+   "name": "w64_256_256_e10_repeat",
+   "seed": 0,
+   "set": {
+    "epochs": 10
+   }
+  }
+ ],
+ "profile": {}
+}

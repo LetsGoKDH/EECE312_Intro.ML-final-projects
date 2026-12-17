@@ -1,0 +1,213 @@
+{
+ "name": "v48",
+ "seed": 0,
+ "base": {
+  "model": "fast",
+  "epochs": 12,
+  "batch_size": 1000,
+  "num_workers": 0,
+  "widths": [
+   64,
+   256,
+   512
+  ],
+  "logit_scale": 0.1389,
+  "whiten": true,
+  "schedule": "linear_step",
+  "learning_rate": 2.1975000000000002,
+  "weight_decay": 0.00148,
+  "momentum": 0.85,
+  "bias_lr_scale": 16.0,
+  "label_smoothing": 0.25,
+  "tta": 2,
+  "channels_last": true,
+  "amp": true,
+  "data": "gpu",
+  "lookahead": true,
+  "translate": 2,
+  "depths": [
+   3,
+   3,
+   3
+  ],
+  "first_kernels": [
+   3,
+   3,
+   2
+  ],
+  "global_pool": "maxmean",
+  "bn_momentum": 0.5,
+  "pairs": [
+   [
+    [
+     1,
+     64
+    ],
+    [
+     1,
+     64
+    ]
+   ],
+   [
+    [
+     3,
+     192
+    ],
+    [
+     1,
+     256
+    ]
+   ],
+   [
+    [
+     3,
+     384
+    ],
+    [
+     3,
+     512
+    ]
+   ]
+  ],
+  "color_jitter": [
+   0.1,
+   0.2
+  ],
+  "prefetch": true,
+  "fused": true,
+  "whiten_count": 1000,
+  "whiten_stride": 45,
+  "freeze_early": [
+   0,
+   0.25
+  ],
+  "low_res": [
+   [
+    20,
+    0.15
+   ],
+   [
+    24,
+    0.5
+   ]
+  ],
+  "whiten_eps": 0.01,
+  "pad_mode": "reflect",
+  "head_fit": "knn",
+  "head_pass": "both",
+  "head_k": 5,
+  "head_temp": 0.2,
+  "head_mix": 2.0,
+  "head_pca": [
+   512,
+   true
+  ],
+  "tta_keep": 0.3,
+  "tta_flip_keep": 0.5,
+  "head_hub": 0.5,
+  "head_hub_ref": 8,
+  "head_keep_bank": true
+ },
+ "runs": [
+  {
+   "name": "cand_s180",
+   "seed": 180,
+   "set": {}
+  },
+  {
+   "name": "cand_s181",
+   "seed": 181,
+   "set": {}
+  },
+  {
+   "name": "cand_s182",
+   "seed": 182,
+   "set": {}
+  },
+  {
+   "name": "cand_s183",
+   "seed": 183,
+   "set": {}
+  },
+  {
+   "name": "cand_s184",
+   "seed": 184,
+   "set": {}
+  },
+  {
+   "name": "cand_s185",
+   "seed": 185,
+   "set": {}
+  },
+  {
+   "name": "cand_s186",
+   "seed": 186,
+   "set": {}
+  },
+  {
+   "name": "cand_s187",
+   "seed": 187,
+   "set": {}
+  },
+  {
+   "name": "cand_s188",
+   "seed": 188,
+   "set": {}
+  },
+  {
+   "name": "cand_s189",
+   "seed": 189,
+   "set": {}
+  }
+ ],
+ "head_eval": {
+  "own": {
+   "head_own_bank": true
+  },
+  "noknn": {
+   "head_fit": null
+  },
+  "t03": {
+   "head_own_bank": true,
+   "head_temp": 0.3
+  },
+  "t04": {
+   "head_own_bank": true,
+   "head_temp": 0.4
+  },
+  "aug05": {
+   "head_own_bank": true,
+   "head_aug_weight": 0.5
+  },
+  "t03_aug05": {
+   "head_own_bank": true,
+   "head_temp": 0.3,
+   "head_aug_weight": 0.5
+  },
+  "t03_aug025": {
+   "head_own_bank": true,
+   "head_temp": 0.3,
+   "head_aug_weight": 0.25
+  },
+  "t03_hub03": {
+   "head_own_bank": true,
+   "head_temp": 0.3,
+   "head_hub": 0.3
+  },
+  "t03_hub07": {
+   "head_own_bank": true,
+   "head_temp": 0.3,
+   "head_hub": 0.7
+  },
+  "t03_k7": {
+   "head_own_bank": true,
+   "head_temp": 0.3,
+   "head_k": 7
+  },
+  "t03_mix25": {
+   "head_own_bank": true,
+   "head_temp": 0.3,
+   "head_mix": 2.5
+  }
+ }
+}

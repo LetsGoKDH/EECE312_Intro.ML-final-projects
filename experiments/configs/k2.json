@@ -1,0 +1,277 @@
+{
+ "name": "k2",
+ "seed": 0,
+ "base": {
+  "model": "fast",
+  "epochs": 10,
+  "batch_size": 1000,
+  "num_workers": 0,
+  "widths": [
+   64,
+   256,
+   512
+  ],
+  "logit_scale": 0.2222,
+  "whiten": true,
+  "schedule": "linear_step",
+  "learning_rate": 1.465,
+  "weight_decay": 0.00133,
+  "momentum": 0.85,
+  "bias_lr_scale": 1.0,
+  "label_smoothing": 0.2,
+  "tta": 1,
+  "channels_last": true,
+  "amp": true,
+  "data": "gpu",
+  "lookahead": true,
+  "translate": 2
+ },
+ "runs": [
+  {
+   "name": "c_e3",
+   "seed": 0,
+   "set": {
+    "compile": true,
+    "epochs": 3
+   }
+  },
+  {
+   "name": "r512_e4",
+   "seed": 0,
+   "set": {
+    "residual": true,
+    "depths": [
+     3,
+     3,
+     3
+    ],
+    "epochs": 4
+   }
+  },
+  {
+   "name": "r512_e4_c",
+   "seed": 0,
+   "set": {
+    "compile": true,
+    "residual": true,
+    "depths": [
+     3,
+     3,
+     3
+    ],
+    "epochs": 4
+   }
+  },
+  {
+   "name": "r512_e4_again",
+   "seed": 0,
+   "set": {
+    "residual": true,
+    "depths": [
+     3,
+     3,
+     3
+    ],
+    "epochs": 4
+   }
+  },
+  {
+   "name": "f_e2_b500_s0",
+   "seed": 0,
+   "set": {
+    "stem_stride": 2,
+    "whiten_count": 1000,
+    "whiten_stride": 45,
+    "batch_size": 500,
+    "learning_rate": 0.7325,
+    "epochs": 2
+   }
+  },
+  {
+   "name": "f_e2_b500_s1",
+   "seed": 1,
+   "set": {
+    "stem_stride": 2,
+    "whiten_count": 1000,
+    "whiten_stride": 45,
+    "batch_size": 500,
+    "learning_rate": 0.7325,
+    "epochs": 2
+   }
+  },
+  {
+   "name": "f_e3_b500_s0",
+   "seed": 0,
+   "set": {
+    "stem_stride": 2,
+    "whiten_count": 1000,
+    "whiten_stride": 45,
+    "batch_size": 500,
+    "learning_rate": 0.7325,
+    "epochs": 3
+   }
+  },
+  {
+   "name": "f_e3_b500_s1",
+   "seed": 1,
+   "set": {
+    "stem_stride": 2,
+    "whiten_count": 1000,
+    "whiten_stride": 45,
+    "batch_size": 500,
+    "learning_rate": 0.7325,
+    "epochs": 3
+   }
+  },
+  {
+   "name": "f_e2_b250",
+   "seed": 0,
+   "set": {
+    "stem_stride": 2,
+    "whiten_count": 1000,
+    "whiten_stride": 45,
+    "batch_size": 250,
+    "learning_rate": 0.36625,
+    "epochs": 2
+   }
+  },
+  {
+   "name": "f_e3_b250",
+   "seed": 0,
+   "set": {
+    "stem_stride": 2,
+    "whiten_count": 1000,
+    "whiten_stride": 45,
+    "batch_size": 250,
+    "learning_rate": 0.36625,
+    "epochs": 3
+   }
+  },
+  {
+   "name": "f_e2_b500_bias64",
+   "seed": 0,
+   "set": {
+    "stem_stride": 2,
+    "whiten_count": 1000,
+    "whiten_stride": 45,
+    "batch_size": 500,
+    "learning_rate": 0.7325,
+    "epochs": 2,
+    "bias_lr_scale": 64.0
+   }
+  },
+  {
+   "name": "f_e3_b500_bias64",
+   "seed": 0,
+   "set": {
+    "stem_stride": 2,
+    "whiten_count": 1000,
+    "whiten_stride": 45,
+    "batch_size": 500,
+    "learning_rate": 0.7325,
+    "epochs": 3,
+    "bias_lr_scale": 64.0
+   }
+  },
+  {
+   "name": "f_e3_b500_smooth0",
+   "seed": 0,
+   "set": {
+    "stem_stride": 2,
+    "whiten_count": 1000,
+    "whiten_stride": 45,
+    "batch_size": 500,
+    "learning_rate": 0.7325,
+    "epochs": 3,
+    "label_smoothing": 0.0
+   }
+  },
+  {
+   "name": "f_e3_b500_translate0",
+   "seed": 0,
+   "set": {
+    "stem_stride": 2,
+    "whiten_count": 1000,
+    "whiten_stride": 45,
+    "batch_size": 500,
+    "learning_rate": 0.7325,
+    "epochs": 3,
+    "translate": 0
+   }
+  },
+  {
+   "name": "f_e3_b500_no_tta",
+   "seed": 0,
+   "set": {
+    "stem_stride": 2,
+    "whiten_count": 1000,
+    "whiten_stride": 45,
+    "batch_size": 500,
+    "learning_rate": 0.7325,
+    "epochs": 3,
+    "tta": 0
+   }
+  },
+  {
+   "name": "f_e3_b500_prefetch",
+   "seed": 0,
+   "set": {
+    "stem_stride": 2,
+    "whiten_count": 1000,
+    "whiten_stride": 45,
+    "batch_size": 500,
+    "learning_rate": 0.7325,
+    "epochs": 3,
+    "prefetch": true
+   }
+  }
+ ],
+ "probe": {
+  "plain": {},
+  "compiled": {
+   "compile": true
+  },
+  "strict": {
+   "compile": true,
+   "probe_strict": true
+  },
+  "no_warm": {
+   "compile": true,
+   "probe_warm": "none"
+  },
+  "train_warm": {
+   "compile": true,
+   "probe_warm": "train"
+  },
+  "no_amp": {
+   "compile": true,
+   "amp": false
+  },
+  "trainable_stem": {
+   "compile": true,
+   "whiten_trainable": true
+  },
+  "no_whiten": {
+   "compile": true,
+   "whiten": false
+  },
+  "no_channels_last": {
+   "compile": true,
+   "channels_last": false
+  },
+  "residual": {
+   "compile": true,
+   "residual": true,
+   "depths": [
+    3,
+    3,
+    3
+   ]
+  },
+  "plain_again": {},
+  "precision_casts": {
+   "compile": true,
+   "probe_precision_casts": true
+  }
+ }
+}

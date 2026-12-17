@@ -1,0 +1,186 @@
+{
+ "name": "c2a",
+ "seed": 0,
+ "base": {
+  "model": "fast",
+  "epochs": 10,
+  "batch_size": 1000,
+  "num_workers": 0,
+  "widths": [
+   64,
+   256,
+   512
+  ],
+  "logit_scale": 0.2222,
+  "whiten": true,
+  "schedule": "linear_step",
+  "learning_rate": 1.465,
+  "weight_decay": 0.00133,
+  "momentum": 0.85,
+  "bias_lr_scale": 1.0,
+  "label_smoothing": 0.2,
+  "tta": 1,
+  "channels_last": true,
+  "amp": true,
+  "data": "gpu",
+  "lookahead": true,
+  "translate": 2
+ },
+ "runs": [
+  {
+   "name": "p512_e10_s1",
+   "seed": 1,
+   "set": {}
+  },
+  {
+   "name": "p512_e10_s2",
+   "seed": 2,
+   "set": {}
+  },
+  {
+   "name": "p512_e10_s3",
+   "seed": 3,
+   "set": {}
+  },
+  {
+   "name": "p512_e16_s0",
+   "seed": 0,
+   "set": {
+    "epochs": 16
+   }
+  },
+  {
+   "name": "p512_e16_s1",
+   "seed": 1,
+   "set": {
+    "epochs": 16
+   }
+  },
+  {
+   "name": "p512_e16_s2",
+   "seed": 2,
+   "set": {
+    "epochs": 16
+   }
+  },
+  {
+   "name": "r512_e16_s0",
+   "seed": 0,
+   "set": {
+    "epochs": 16,
+    "residual": true,
+    "depths": [
+     3,
+     3,
+     3
+    ]
+   }
+  },
+  {
+   "name": "r512_e16_s1",
+   "seed": 1,
+   "set": {
+    "epochs": 16,
+    "residual": true,
+    "depths": [
+     3,
+     3,
+     3
+    ]
+   }
+  },
+  {
+   "name": "r512_e16_s2",
+   "seed": 2,
+   "set": {
+    "epochs": 16,
+    "residual": true,
+    "depths": [
+     3,
+     3,
+     3
+    ]
+   }
+  },
+  {
+   "name": "r512_e24_s0",
+   "seed": 0,
+   "set": {
+    "epochs": 24,
+    "residual": true,
+    "depths": [
+     3,
+     3,
+     3
+    ]
+   }
+  },
+  {
+   "name": "r512_e24_s1",
+   "seed": 1,
+   "set": {
+    "epochs": 24,
+    "residual": true,
+    "depths": [
+     3,
+     3,
+     3
+    ]
+   }
+  },
+  {
+   "name": "r128_384_512_e16_s0",
+   "seed": 0,
+   "set": {
+    "epochs": 16,
+    "residual": true,
+    "depths": [
+     3,
+     3,
+     3
+    ],
+    "widths": [
+     128,
+     384,
+     512
+    ]
+   }
+  },
+  {
+   "name": "r128_384_512_e16_s1",
+   "seed": 1,
+   "set": {
+    "epochs": 16,
+    "residual": true,
+    "depths": [
+     3,
+     3,
+     3
+    ],
+    "widths": [
+     128,
+     384,
+     512
+    ]
+   }
+  },
+  {
+   "name": "r128_384_512_e16_s2",
+   "seed": 2,
+   "set": {
+    "epochs": 16,
+    "residual": true,
+    "depths": [
+     3,
+     3,
+     3
+    ],
+    "widths": [
+     128,
+     384,
+     512
+    ]
+   }
+  }
+ ]
+}

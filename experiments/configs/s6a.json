@@ -1,0 +1,197 @@
+{
+ "name": "s6a",
+ "seed": 0,
+ "base": {
+  "model": "fast",
+  "epochs": 10,
+  "batch_size": 1000,
+  "num_workers": 0,
+  "widths": [
+   64,
+   256,
+   512
+  ],
+  "logit_scale": 0.2222,
+  "whiten": true,
+  "schedule": "linear_step",
+  "learning_rate": 1.465,
+  "weight_decay": 0.00133,
+  "momentum": 0.85,
+  "bias_lr_scale": 64.0,
+  "label_smoothing": 0.2,
+  "tta": 1,
+  "channels_last": true,
+  "amp": true,
+  "data": "gpu",
+  "lookahead": true,
+  "translate": 2
+ },
+ "runs": [
+  {
+   "name": "base_s1",
+   "seed": 1,
+   "set": {}
+  },
+  {
+   "name": "base_s2",
+   "seed": 2,
+   "set": {}
+  },
+  {
+   "name": "base_s3",
+   "seed": 3,
+   "set": {}
+  },
+  {
+   "name": "base_s4",
+   "seed": 4,
+   "set": {}
+  },
+  {
+   "name": "bias1_s0",
+   "seed": 0,
+   "set": {
+    "bias_lr_scale": 1.0
+   }
+  },
+  {
+   "name": "bias1_s1",
+   "seed": 1,
+   "set": {
+    "bias_lr_scale": 1.0
+   }
+  },
+  {
+   "name": "bias1_s2",
+   "seed": 2,
+   "set": {
+    "bias_lr_scale": 1.0
+   }
+  },
+  {
+   "name": "bias1_s3",
+   "seed": 3,
+   "set": {
+    "bias_lr_scale": 1.0
+   }
+  },
+  {
+   "name": "bias1_s4",
+   "seed": 4,
+   "set": {
+    "bias_lr_scale": 1.0
+   }
+  },
+  {
+   "name": "bias1_tta2_s0",
+   "seed": 0,
+   "set": {
+    "bias_lr_scale": 1.0,
+    "tta": 2
+   }
+  },
+  {
+   "name": "bias1_tta2_s1",
+   "seed": 1,
+   "set": {
+    "bias_lr_scale": 1.0,
+    "tta": 2
+   }
+  },
+  {
+   "name": "bias1_tta2_s2",
+   "seed": 2,
+   "set": {
+    "bias_lr_scale": 1.0,
+    "tta": 2
+   }
+  },
+  {
+   "name": "bias1_tta2_s3",
+   "seed": 3,
+   "set": {
+    "bias_lr_scale": 1.0,
+    "tta": 2
+   }
+  },
+  {
+   "name": "bias1_tta2_s4",
+   "seed": 4,
+   "set": {
+    "bias_lr_scale": 1.0,
+    "tta": 2
+   }
+  },
+  {
+   "name": "bias4_s0",
+   "seed": 0,
+   "set": {
+    "bias_lr_scale": 4.0
+   }
+  },
+  {
+   "name": "bias4_s1",
+   "seed": 1,
+   "set": {
+    "bias_lr_scale": 4.0
+   }
+  },
+  {
+   "name": "bias4_s2",
+   "seed": 2,
+   "set": {
+    "bias_lr_scale": 4.0
+   }
+  },
+  {
+   "name": "bias16_s0",
+   "seed": 0,
+   "set": {
+    "bias_lr_scale": 16.0
+   }
+  },
+  {
+   "name": "bias16_s1",
+   "seed": 1,
+   "set": {
+    "bias_lr_scale": 16.0
+   }
+  },
+  {
+   "name": "bias16_s2",
+   "seed": 2,
+   "set": {
+    "bias_lr_scale": 16.0
+   }
+  },
+  {
+   "name": "bias1_lr1.5_s0",
+   "seed": 0,
+   "set": {
+    "bias_lr_scale": 1.0,
+    "learning_rate": 2.1975000000000002
+   }
+  },
+  {
+   "name": "bias1_lr1.5_s1",
+   "seed": 1,
+   "set": {
+    "bias_lr_scale": 1.0,
+    "learning_rate": 2.1975000000000002
+   }
+  },
+  {
+   "name": "bias1_lr1.5_s2",
+   "seed": 2,
+   "set": {
+    "bias_lr_scale": 1.0,
+    "learning_rate": 2.1975000000000002
+   }
+  },
+  {
+   "name": "repeat",
+   "seed": 0,
+   "set": {}
+  }
+ ]
+}

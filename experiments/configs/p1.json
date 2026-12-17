@@ -1,0 +1,540 @@
+{
+ "name": "p1",
+ "seed": 0,
+ "base": {
+  "model": "fast",
+  "epochs": 10,
+  "batch_size": 1000,
+  "num_workers": 0,
+  "widths": [
+   64,
+   256,
+   512
+  ],
+  "logit_scale": 0.2222,
+  "whiten": true,
+  "schedule": "linear_step",
+  "learning_rate": 1.465,
+  "weight_decay": 0.00133,
+  "momentum": 0.85,
+  "bias_lr_scale": 1.0,
+  "label_smoothing": 0.2,
+  "tta": 1,
+  "channels_last": true,
+  "amp": true,
+  "data": "gpu",
+  "lookahead": true,
+  "translate": 2
+ },
+ "runs": [
+  {
+   "name": "base_s1",
+   "seed": 1,
+   "set": {}
+  },
+  {
+   "name": "base_s2",
+   "seed": 2,
+   "set": {}
+  },
+  {
+   "name": "quick_s0",
+   "seed": 0,
+   "set": {
+    "prefetch": true,
+    "grad_scaling": false,
+    "fused": true,
+    "whiten_count": 1000,
+    "whiten_stride": 45
+   }
+  },
+  {
+   "name": "quick_s1",
+   "seed": 1,
+   "set": {
+    "prefetch": true,
+    "grad_scaling": false,
+    "fused": true,
+    "whiten_count": 1000,
+    "whiten_stride": 45
+   }
+  },
+  {
+   "name": "quick_s2",
+   "seed": 2,
+   "set": {
+    "prefetch": true,
+    "grad_scaling": false,
+    "fused": true,
+    "whiten_count": 1000,
+    "whiten_stride": 45
+   }
+  },
+  {
+   "name": "frozen_s0",
+   "seed": 0,
+   "set": {
+    "prefetch": true,
+    "grad_scaling": false,
+    "fused": true,
+    "whiten_count": 1000,
+    "whiten_stride": 45,
+    "freeze_early": [
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      0.7
+     ]
+    ]
+   }
+  },
+  {
+   "name": "frozen_s1",
+   "seed": 1,
+   "set": {
+    "prefetch": true,
+    "grad_scaling": false,
+    "fused": true,
+    "whiten_count": 1000,
+    "whiten_stride": 45,
+    "freeze_early": [
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      0.7
+     ]
+    ]
+   }
+  },
+  {
+   "name": "frozen_s2",
+   "seed": 2,
+   "set": {
+    "prefetch": true,
+    "grad_scaling": false,
+    "fused": true,
+    "whiten_count": 1000,
+    "whiten_stride": 45,
+    "freeze_early": [
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      0.7
+     ]
+    ]
+   }
+  },
+  {
+   "name": "pooled_s0",
+   "seed": 0,
+   "set": {
+    "prefetch": true,
+    "grad_scaling": false,
+    "fused": true,
+    "whiten_count": 1000,
+    "whiten_stride": 45,
+    "freeze_early": [
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      0.7
+     ]
+    ],
+    "slice_pool": true
+   }
+  },
+  {
+   "name": "pooled_s1",
+   "seed": 1,
+   "set": {
+    "prefetch": true,
+    "grad_scaling": false,
+    "fused": true,
+    "whiten_count": 1000,
+    "whiten_stride": 45,
+    "freeze_early": [
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      0.7
+     ]
+    ],
+    "slice_pool": true
+   }
+  },
+  {
+   "name": "pooled_s2",
+   "seed": 2,
+   "set": {
+    "prefetch": true,
+    "grad_scaling": false,
+    "fused": true,
+    "whiten_count": 1000,
+    "whiten_stride": 45,
+    "freeze_early": [
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      0.7
+     ]
+    ],
+    "slice_pool": true
+   }
+  },
+  {
+   "name": "pooled_tta2_s0",
+   "seed": 0,
+   "set": {
+    "prefetch": true,
+    "grad_scaling": false,
+    "fused": true,
+    "whiten_count": 1000,
+    "whiten_stride": 45,
+    "freeze_early": [
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      0.7
+     ]
+    ],
+    "slice_pool": true,
+    "tta": 2
+   }
+  },
+  {
+   "name": "pooled_tta2_s1",
+   "seed": 1,
+   "set": {
+    "prefetch": true,
+    "grad_scaling": false,
+    "fused": true,
+    "whiten_count": 1000,
+    "whiten_stride": 45,
+    "freeze_early": [
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      0.7
+     ]
+    ],
+    "slice_pool": true,
+    "tta": 2
+   }
+  },
+  {
+   "name": "pooled_tta2_s2",
+   "seed": 2,
+   "set": {
+    "prefetch": true,
+    "grad_scaling": false,
+    "fused": true,
+    "whiten_count": 1000,
+    "whiten_stride": 45,
+    "freeze_early": [
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      0.7
+     ]
+    ],
+    "slice_pool": true,
+    "tta": 2
+   }
+  },
+  {
+   "name": "slice_pool_only",
+   "seed": 0,
+   "set": {
+    "slice_pool": true
+   }
+  },
+  {
+   "name": "pooled_relu_s0",
+   "seed": 0,
+   "set": {
+    "prefetch": true,
+    "grad_scaling": false,
+    "fused": true,
+    "whiten_count": 1000,
+    "whiten_stride": 45,
+    "freeze_early": [
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      0.7
+     ]
+    ],
+    "slice_pool": true,
+    "activation": "relu"
+   }
+  },
+  {
+   "name": "pooled_relu_s1",
+   "seed": 1,
+   "set": {
+    "prefetch": true,
+    "grad_scaling": false,
+    "fused": true,
+    "whiten_count": 1000,
+    "whiten_stride": 45,
+    "freeze_early": [
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      0.7
+     ]
+    ],
+    "slice_pool": true,
+    "activation": "relu"
+   }
+  },
+  {
+   "name": "pooled_e13",
+   "seed": 0,
+   "set": {
+    "prefetch": true,
+    "grad_scaling": false,
+    "fused": true,
+    "whiten_count": 1000,
+    "whiten_stride": 45,
+    "freeze_early": [
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      0.7
+     ]
+    ],
+    "slice_pool": true,
+    "epochs": 13
+   }
+  },
+  {
+   "name": "pooled_e16",
+   "seed": 0,
+   "set": {
+    "prefetch": true,
+    "grad_scaling": false,
+    "fused": true,
+    "whiten_count": 1000,
+    "whiten_stride": 45,
+    "freeze_early": [
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      0.7
+     ]
+    ],
+    "slice_pool": true,
+    "epochs": 16
+   }
+  },
+  {
+   "name": "mid_quick",
+   "seed": 0,
+   "set": {
+    "residual": true,
+    "depths": [
+     3,
+     3,
+     3
+    ],
+    "learning_rate": 1.0255,
+    "epochs": 16,
+    "prefetch": true,
+    "grad_scaling": false,
+    "fused": true,
+    "whiten_count": 1000,
+    "whiten_stride": 45
+   }
+  },
+  {
+   "name": "mid_pooled",
+   "seed": 0,
+   "set": {
+    "residual": true,
+    "depths": [
+     3,
+     3,
+     3
+    ],
+    "learning_rate": 1.0255,
+    "epochs": 16,
+    "prefetch": true,
+    "grad_scaling": false,
+    "fused": true,
+    "whiten_count": 1000,
+    "whiten_stride": 45,
+    "freeze_early": [
+     [
+      0,
+      0.0
+     ],
+     [
+      1,
+      0.7
+     ]
+    ],
+    "slice_pool": true
+   }
+  },
+  {
+   "name": "big_quick",
+   "seed": 0,
+   "set": {
+    "residual": true,
+    "depths": [
+     3,
+     3,
+     3
+    ],
+    "learning_rate": 1.0255,
+    "epochs": 16,
+    "widths": [
+     128,
+     384,
+     512
+    ],
+    "label_smoothing": 0.1,
+    "prefetch": true,
+    "grad_scaling": false,
+    "fused": true,
+    "whiten_count": 1000,
+    "whiten_stride": 45
+   }
+  }
+ ],
+ "speed": {
+  "default": {},
+  "slice_pool": {
+   "slice_pool": true
+  },
+  "quick": {
+   "prefetch": true,
+   "grad_scaling": false,
+   "fused": true,
+   "whiten_count": 1000,
+   "whiten_stride": 45
+  },
+  "quick_pool": {
+   "prefetch": true,
+   "grad_scaling": false,
+   "fused": true,
+   "whiten_count": 1000,
+   "whiten_stride": 45,
+   "slice_pool": true
+  },
+  "quick_pool_stem": {
+   "prefetch": true,
+   "grad_scaling": false,
+   "fused": true,
+   "whiten_count": 1000,
+   "whiten_stride": 45,
+   "slice_pool": true,
+   "freeze_early": [
+    0,
+    0.0
+   ]
+  },
+  "quick_pool_stem_relu": {
+   "prefetch": true,
+   "grad_scaling": false,
+   "fused": true,
+   "whiten_count": 1000,
+   "whiten_stride": 45,
+   "slice_pool": true,
+   "freeze_early": [
+    0,
+    0.0
+   ],
+   "activation": "relu"
+  },
+  "big": {
+   "residual": true,
+   "depths": [
+    3,
+    3,
+    3
+   ],
+   "learning_rate": 1.0255,
+   "epochs": 16,
+   "widths": [
+    128,
+    384,
+    512
+   ],
+   "label_smoothing": 0.1
+  },
+  "big_quick_pool": {
+   "residual": true,
+   "depths": [
+    3,
+    3,
+    3
+   ],
+   "learning_rate": 1.0255,
+   "epochs": 16,
+   "widths": [
+    128,
+    384,
+    512
+   ],
+   "label_smoothing": 0.1,
+   "prefetch": true,
+   "grad_scaling": false,
+   "fused": true,
+   "whiten_count": 1000,
+   "whiten_stride": 45,
+   "slice_pool": true
+  },
+  "default_again": {}
+ },
+ "ops": {
+  "quick_pool": {
+   "prefetch": true,
+   "grad_scaling": false,
+   "fused": true,
+   "whiten_count": 1000,
+   "whiten_stride": 45,
+   "slice_pool": true
+  }
+ }
+}

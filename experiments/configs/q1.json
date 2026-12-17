@@ -1,0 +1,270 @@
+{
+ "name": "q1",
+ "seed": 0,
+ "base": {
+  "model": "fast",
+  "epochs": 10,
+  "batch_size": 1000,
+  "num_workers": 0,
+  "widths": [
+   64,
+   256,
+   512
+  ],
+  "logit_scale": 0.2222,
+  "whiten": true,
+  "schedule": "linear_step",
+  "learning_rate": 1.465,
+  "weight_decay": 0.00133,
+  "momentum": 0.85,
+  "bias_lr_scale": 1.0,
+  "label_smoothing": 0.2,
+  "tta": 1,
+  "channels_last": true,
+  "amp": true,
+  "data": "gpu",
+  "lookahead": true,
+  "translate": 2
+ },
+ "runs": [
+  {
+   "name": "base_s1",
+   "seed": 1,
+   "set": {}
+  },
+  {
+   "name": "base_s2",
+   "seed": 2,
+   "set": {}
+  },
+  {
+   "name": "lean_s0",
+   "seed": 0,
+   "set": {
+    "prefetch": true,
+    "fused": true,
+    "whiten_count": 1000,
+    "whiten_stride": 45
+   }
+  },
+  {
+   "name": "lean_s1",
+   "seed": 1,
+   "set": {
+    "prefetch": true,
+    "fused": true,
+    "whiten_count": 1000,
+    "whiten_stride": 45
+   }
+  },
+  {
+   "name": "lean_s2",
+   "seed": 2,
+   "set": {
+    "prefetch": true,
+    "fused": true,
+    "whiten_count": 1000,
+    "whiten_stride": 45
+   }
+  },
+  {
+   "name": "static_s0",
+   "seed": 0,
+   "set": {
+    "prefetch": true,
+    "fused": true,
+    "whiten_count": 1000,
+    "whiten_stride": 45,
+    "grad_scaling": "static"
+   }
+  },
+  {
+   "name": "static_s1",
+   "seed": 1,
+   "set": {
+    "prefetch": true,
+    "fused": true,
+    "whiten_count": 1000,
+    "whiten_stride": 45,
+    "grad_scaling": "static"
+   }
+  },
+  {
+   "name": "static_s2",
+   "seed": 2,
+   "set": {
+    "prefetch": true,
+    "fused": true,
+    "whiten_count": 1000,
+    "whiten_stride": 45,
+    "grad_scaling": "static"
+   }
+  },
+  {
+   "name": "static8192_s0",
+   "seed": 0,
+   "set": {
+    "prefetch": true,
+    "fused": true,
+    "whiten_count": 1000,
+    "whiten_stride": 45,
+    "grad_scaling": "static",
+    "loss_scale": 8192.0
+   }
+  },
+  {
+   "name": "static8192_s1",
+   "seed": 1,
+   "set": {
+    "prefetch": true,
+    "fused": true,
+    "whiten_count": 1000,
+    "whiten_stride": 45,
+    "grad_scaling": "static",
+    "loss_scale": 8192.0
+   }
+  },
+  {
+   "name": "static8192_s2",
+   "seed": 2,
+   "set": {
+    "prefetch": true,
+    "fused": true,
+    "whiten_count": 1000,
+    "whiten_stride": 45,
+    "grad_scaling": "static",
+    "loss_scale": 8192.0
+   }
+  },
+  {
+   "name": "mid_static",
+   "seed": 0,
+   "set": {
+    "residual": true,
+    "depths": [
+     3,
+     3,
+     3
+    ],
+    "learning_rate": 1.0255,
+    "epochs": 16,
+    "prefetch": true,
+    "fused": true,
+    "whiten_count": 1000,
+    "whiten_stride": 45,
+    "grad_scaling": "static"
+   }
+  },
+  {
+   "name": "big_static",
+   "seed": 0,
+   "set": {
+    "residual": true,
+    "depths": [
+     3,
+     3,
+     3
+    ],
+    "learning_rate": 1.0255,
+    "epochs": 16,
+    "widths": [
+     128,
+     384,
+     512
+    ],
+    "label_smoothing": 0.1,
+    "prefetch": true,
+    "fused": true,
+    "whiten_count": 1000,
+    "whiten_stride": 45,
+    "grad_scaling": "static"
+   }
+  },
+  {
+   "name": "static_tta2_e9",
+   "seed": 0,
+   "set": {
+    "prefetch": true,
+    "fused": true,
+    "whiten_count": 1000,
+    "whiten_stride": 45,
+    "grad_scaling": "static",
+    "tta": 2,
+    "epochs": 9
+   }
+  },
+  {
+   "name": "static_e13",
+   "seed": 0,
+   "set": {
+    "prefetch": true,
+    "fused": true,
+    "whiten_count": 1000,
+    "whiten_stride": 45,
+    "grad_scaling": "static",
+    "epochs": 13
+   }
+  }
+ ],
+ "speed": {
+  "default": {},
+  "lean": {
+   "prefetch": true,
+   "fused": true,
+   "whiten_count": 1000,
+   "whiten_stride": 45
+  },
+  "static": {
+   "prefetch": true,
+   "fused": true,
+   "whiten_count": 1000,
+   "whiten_stride": 45,
+   "grad_scaling": "static"
+  },
+  "no_scaler": {
+   "prefetch": true,
+   "fused": true,
+   "whiten_count": 1000,
+   "whiten_stride": 45,
+   "grad_scaling": false
+  },
+  "big": {
+   "residual": true,
+   "depths": [
+    3,
+    3,
+    3
+   ],
+   "learning_rate": 1.0255,
+   "epochs": 16,
+   "widths": [
+    128,
+    384,
+    512
+   ],
+   "label_smoothing": 0.1
+  },
+  "big_static": {
+   "residual": true,
+   "depths": [
+    3,
+    3,
+    3
+   ],
+   "learning_rate": 1.0255,
+   "epochs": 16,
+   "widths": [
+    128,
+    384,
+    512
+   ],
+   "label_smoothing": 0.1,
+   "prefetch": true,
+   "fused": true,
+   "whiten_count": 1000,
+   "whiten_stride": 45,
+   "grad_scaling": "static"
+  },
+  "default_again": {}
+ }
+}

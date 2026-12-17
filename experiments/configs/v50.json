@@ -1,0 +1,131 @@
+{
+ "name": "v50",
+ "seed": 0,
+ "dump_base": true,
+ "base": {
+  "epochs": 12,
+  "batch_size": 1000,
+  "num_workers": 0,
+  "amp": true,
+  "widths": [
+   64,
+   256,
+   512
+  ],
+  "pairs": [
+   [
+    [
+     1,
+     64
+    ],
+    [
+     1,
+     64
+    ]
+   ],
+   [
+    [
+     3,
+     192
+    ],
+    [
+     1,
+     256
+    ]
+   ],
+   [
+    [
+     3,
+     384
+    ],
+    [
+     3,
+     512
+    ]
+   ]
+  ],
+  "first_kernels": [
+   3,
+   3,
+   2
+  ],
+  "bn_momentum": 0.5,
+  "logit_scale": 0.1389,
+  "learning_rate": 2.1975000000000002,
+  "momentum": 0.85,
+  "weight_decay": 0.00148,
+  "bias_lr_scale": 16.0,
+  "label_smoothing": 0.25,
+  "translate": 2,
+  "color_jitter": [
+   0.1,
+   0.2
+  ],
+  "low_res": [
+   [
+    20,
+    0.15
+   ],
+   [
+    24,
+    0.5
+   ]
+  ],
+  "whiten_count": 1000,
+  "whiten_stride": 45,
+  "knn_k": 5,
+  "knn_temperature": 0.3,
+  "knn_weight": 2.0,
+  "knn_hub": 0.5,
+  "tta_flip_share": 0.5,
+  "tta_shift_share": 0.3,
+  "model": "fast",
+  "data": "gpu",
+  "schedule": "linear_step",
+  "whiten": true,
+  "channels_last": true,
+  "lookahead": true,
+  "prefetch": true,
+  "global_pool": "maxmean",
+  "depths": [
+   3,
+   3,
+   3
+  ],
+  "whiten_eps": 0.01,
+  "pad_mode": "reflect",
+  "head_fit": "knn",
+  "head_pass": "both",
+  "head_pca": [
+   512,
+   true
+  ],
+  "head_hub_ref": 8,
+  "tta": 2,
+  "head_k": 5,
+  "head_temp": 0.3,
+  "head_mix": 2.0,
+  "head_hub": 0.5,
+  "tta_flip_keep": 0.5,
+  "tta_keep": 0.3,
+  "freeze_early": [
+   0,
+   0.25
+  ],
+  "fused": true
+ },
+ "runs": [
+  {
+   "name": "v2",
+   "seed": 0,
+   "set": {
+    "learning_rate": 1.465,
+    "bias_lr_scale": 32.0,
+    "head_pass": "plain",
+    "head_hub": 0,
+    "head_temp": 0.2
+   },
+   "dump": true
+  }
+ ]
+}

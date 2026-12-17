@@ -1,0 +1,16 @@
+{"name": "s1", "seed": 1,
+ "base": {"epochs": 20, "batch_size": 256, "num_workers": 0, "widths": [64, 128, 256], "learning_rate": 0.1,
+          "weight_decay": 0.0005, "amp": true, "data": "gpu"},
+ "runs": [
+  {"name": "pil", "seed": 0, "set": {"data": "pil", "num_workers": 2}},
+  {"name": "gpu", "seed": 0, "set": {}},
+  {"name": "pil", "seed": 1, "set": {"data": "pil", "num_workers": 2}},
+  {"name": "pil", "seed": 2, "set": {"data": "pil", "num_workers": 2}},
+  {"name": "gpu", "seed": 2, "set": {}},
+  {"name": "gpu_bs500", "seed": 0, "set": {"batch_size": 500, "learning_rate": 0.2}},
+  {"name": "gpu_cl", "seed": 0, "set": {"channels_last": true}},
+  {"name": "gpu_bs500_cl", "seed": 0, "set": {"batch_size": 500, "learning_rate": 0.2, "channels_last": true}}
+ ],
+ "profile": {"gpu_cl": {"channels_last": true},
+             "gpu_bs500": {"batch_size": 500, "learning_rate": 0.2},
+             "gpu_bs500_cl": {"batch_size": 500, "learning_rate": 0.2, "channels_last": true}}}

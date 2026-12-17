@@ -1,0 +1,380 @@
+{
+ "name": "v27",
+ "seed": 0,
+ "base": {
+  "model": "fast",
+  "epochs": 10,
+  "batch_size": 1000,
+  "num_workers": 0,
+  "widths": [
+   64,
+   256,
+   512
+  ],
+  "logit_scale": 0.1389,
+  "whiten": true,
+  "schedule": "linear_step",
+  "learning_rate": 1.465,
+  "weight_decay": 0.00148,
+  "momentum": 0.85,
+  "bias_lr_scale": 32.0,
+  "label_smoothing": 0.25,
+  "tta": 2,
+  "channels_last": true,
+  "amp": true,
+  "data": "gpu",
+  "lookahead": true,
+  "translate": 2,
+  "depths": [
+   3,
+   3,
+   3
+  ],
+  "first_kernels": [
+   3,
+   3,
+   2
+  ],
+  "global_pool": "maxmean",
+  "bn_momentum": 0.5,
+  "pairs": [
+   [
+    [
+     1,
+     64
+    ],
+    [
+     1,
+     64
+    ]
+   ],
+   [
+    [
+     3,
+     192
+    ],
+    [
+     1,
+     256
+    ]
+   ],
+   [
+    [
+     3,
+     384
+    ],
+    [
+     3,
+     512
+    ]
+   ]
+  ],
+  "color_jitter": [
+   0.1,
+   0.2
+  ],
+  "prefetch": true,
+  "fused": true,
+  "whiten_count": 1000,
+  "whiten_stride": 45,
+  "freeze_early": [
+   0,
+   0.3
+  ],
+  "low_res": [
+   [
+    20,
+    0.15
+   ],
+   [
+    24,
+    0.5
+   ]
+  ],
+  "whiten_eps": 0.01
+ },
+ "runs": [
+  {
+   "name": "e10.ref_s12",
+   "seed": 12,
+   "set": {
+    "epochs": 10
+   }
+  },
+  {
+   "name": "e10.reflect_s12",
+   "seed": 12,
+   "set": {
+    "pad_mode": "reflect",
+    "epochs": 10
+   }
+  },
+  {
+   "name": "e10.rfree_s12",
+   "seed": 12,
+   "set": {
+    "pad_mode": "reflect",
+    "plain_last": true,
+    "head_pass": "free",
+    "head_fit": "knn",
+    "head_k": 10,
+    "head_temp": 0.2,
+    "head_mix": 2.0,
+    "tta_keep": 0.3,
+    "tta_flip_keep": 0.5,
+    "epochs": 10
+   }
+  },
+  {
+   "name": "e10.rflip_s12",
+   "seed": 12,
+   "set": {
+    "pad_mode": "reflect",
+    "head_pass": "plain",
+    "head_flip_bank": true,
+    "head_fit": "knn",
+    "head_k": 10,
+    "head_temp": 0.2,
+    "head_mix": 2.0,
+    "tta_keep": 0.3,
+    "tta_flip_keep": 0.5,
+    "epochs": 10
+   }
+  },
+  {
+   "name": "e10.ref_s13",
+   "seed": 13,
+   "set": {
+    "epochs": 10
+   }
+  },
+  {
+   "name": "e10.reflect_s13",
+   "seed": 13,
+   "set": {
+    "pad_mode": "reflect",
+    "epochs": 10
+   }
+  },
+  {
+   "name": "e10.rfree_s13",
+   "seed": 13,
+   "set": {
+    "pad_mode": "reflect",
+    "plain_last": true,
+    "head_pass": "free",
+    "head_fit": "knn",
+    "head_k": 10,
+    "head_temp": 0.2,
+    "head_mix": 2.0,
+    "tta_keep": 0.3,
+    "tta_flip_keep": 0.5,
+    "epochs": 10
+   }
+  },
+  {
+   "name": "e10.rflip_s13",
+   "seed": 13,
+   "set": {
+    "pad_mode": "reflect",
+    "head_pass": "plain",
+    "head_flip_bank": true,
+    "head_fit": "knn",
+    "head_k": 10,
+    "head_temp": 0.2,
+    "head_mix": 2.0,
+    "tta_keep": 0.3,
+    "tta_flip_keep": 0.5,
+    "epochs": 10
+   }
+  },
+  {
+   "name": "e10.ref_s14",
+   "seed": 14,
+   "set": {
+    "epochs": 10
+   }
+  },
+  {
+   "name": "e10.reflect_s14",
+   "seed": 14,
+   "set": {
+    "pad_mode": "reflect",
+    "epochs": 10
+   }
+  },
+  {
+   "name": "e10.rfree_s14",
+   "seed": 14,
+   "set": {
+    "pad_mode": "reflect",
+    "plain_last": true,
+    "head_pass": "free",
+    "head_fit": "knn",
+    "head_k": 10,
+    "head_temp": 0.2,
+    "head_mix": 2.0,
+    "tta_keep": 0.3,
+    "tta_flip_keep": 0.5,
+    "epochs": 10
+   }
+  },
+  {
+   "name": "e10.rflip_s14",
+   "seed": 14,
+   "set": {
+    "pad_mode": "reflect",
+    "head_pass": "plain",
+    "head_flip_bank": true,
+    "head_fit": "knn",
+    "head_k": 10,
+    "head_temp": 0.2,
+    "head_mix": 2.0,
+    "tta_keep": 0.3,
+    "tta_flip_keep": 0.5,
+    "epochs": 10
+   }
+  },
+  {
+   "name": "e12.ref_s12",
+   "seed": 12,
+   "set": {
+    "epochs": 12
+   }
+  },
+  {
+   "name": "e12.reflect_s12",
+   "seed": 12,
+   "set": {
+    "pad_mode": "reflect",
+    "epochs": 12
+   }
+  },
+  {
+   "name": "e12.rfree_s12",
+   "seed": 12,
+   "set": {
+    "pad_mode": "reflect",
+    "plain_last": true,
+    "head_pass": "free",
+    "head_fit": "knn",
+    "head_k": 10,
+    "head_temp": 0.2,
+    "head_mix": 2.0,
+    "tta_keep": 0.3,
+    "tta_flip_keep": 0.5,
+    "epochs": 12
+   }
+  },
+  {
+   "name": "e12.rflip_s12",
+   "seed": 12,
+   "set": {
+    "pad_mode": "reflect",
+    "head_pass": "plain",
+    "head_flip_bank": true,
+    "head_fit": "knn",
+    "head_k": 10,
+    "head_temp": 0.2,
+    "head_mix": 2.0,
+    "tta_keep": 0.3,
+    "tta_flip_keep": 0.5,
+    "epochs": 12
+   }
+  },
+  {
+   "name": "e12.ref_s13",
+   "seed": 13,
+   "set": {
+    "epochs": 12
+   }
+  },
+  {
+   "name": "e12.reflect_s13",
+   "seed": 13,
+   "set": {
+    "pad_mode": "reflect",
+    "epochs": 12
+   }
+  },
+  {
+   "name": "e12.rfree_s13",
+   "seed": 13,
+   "set": {
+    "pad_mode": "reflect",
+    "plain_last": true,
+    "head_pass": "free",
+    "head_fit": "knn",
+    "head_k": 10,
+    "head_temp": 0.2,
+    "head_mix": 2.0,
+    "tta_keep": 0.3,
+    "tta_flip_keep": 0.5,
+    "epochs": 12
+   }
+  },
+  {
+   "name": "e12.rflip_s13",
+   "seed": 13,
+   "set": {
+    "pad_mode": "reflect",
+    "head_pass": "plain",
+    "head_flip_bank": true,
+    "head_fit": "knn",
+    "head_k": 10,
+    "head_temp": 0.2,
+    "head_mix": 2.0,
+    "tta_keep": 0.3,
+    "tta_flip_keep": 0.5,
+    "epochs": 12
+   }
+  },
+  {
+   "name": "e12.ref_s14",
+   "seed": 14,
+   "set": {
+    "epochs": 12
+   }
+  },
+  {
+   "name": "e12.reflect_s14",
+   "seed": 14,
+   "set": {
+    "pad_mode": "reflect",
+    "epochs": 12
+   }
+  },
+  {
+   "name": "e12.rfree_s14",
+   "seed": 14,
+   "set": {
+    "pad_mode": "reflect",
+    "plain_last": true,
+    "head_pass": "free",
+    "head_fit": "knn",
+    "head_k": 10,
+    "head_temp": 0.2,
+    "head_mix": 2.0,
+    "tta_keep": 0.3,
+    "tta_flip_keep": 0.5,
+    "epochs": 12
+   }
+  },
+  {
+   "name": "e12.rflip_s14",
+   "seed": 14,
+   "set": {
+    "pad_mode": "reflect",
+    "head_pass": "plain",
+    "head_flip_bank": true,
+    "head_fit": "knn",
+    "head_k": 10,
+    "head_temp": 0.2,
+    "head_mix": 2.0,
+    "tta_keep": 0.3,
+    "tta_flip_keep": 0.5,
+    "epochs": 12
+   }
+  }
+ ]
+}

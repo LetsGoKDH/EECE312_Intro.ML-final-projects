@@ -1,0 +1,538 @@
+{
+  "name": "ar2",
+  "seed": 0,
+  "base": {
+    "model": "fast",
+    "epochs": 12,
+    "batch_size": 1000,
+    "num_workers": 0,
+    "widths": [
+      64,
+      256,
+      512
+    ],
+    "logit_scale": 0.1389,
+    "whiten": true,
+    "schedule": "linear_step",
+    "learning_rate": 2.1975000000000002,
+    "weight_decay": 0.00148,
+    "momentum": 0.85,
+    "bias_lr_scale": 16.0,
+    "label_smoothing": 0.25,
+    "tta": 2,
+    "channels_last": true,
+    "amp": true,
+    "data": "gpu",
+    "lookahead": true,
+    "translate": 2,
+    "depths": [
+      3,
+      3,
+      3
+    ],
+    "first_kernels": [
+      3,
+      3,
+      2
+    ],
+    "global_pool": "maxmean",
+    "bn_momentum": 0.5,
+    "pairs": [
+      [
+        [
+          1,
+          64
+        ],
+        [
+          1,
+          64
+        ]
+      ],
+      [
+        [
+          3,
+          192
+        ],
+        [
+          1,
+          256
+        ]
+      ],
+      [
+        [
+          3,
+          384
+        ],
+        [
+          3,
+          512
+        ]
+      ]
+    ],
+    "color_jitter": [
+      0.1,
+      0.2
+    ],
+    "freeze_early": [
+      0,
+      0.25
+    ],
+    "low_res": [
+      [
+        20,
+        0.15
+      ],
+      [
+        24,
+        0.5
+      ]
+    ],
+    "whiten_count": 1000,
+    "whiten_stride": 45,
+    "knn_k": 5,
+    "knn_temperature": 0.3,
+    "knn_weight": 2.0,
+    "knn_hub": 0.5,
+    "tta_flip_share": 0.5,
+    "tta_shift_share": 0.3,
+    "prefetch": true,
+    "whiten_eps": 0.01,
+    "pad_mode": "reflect",
+    "head_fit": "knn",
+    "head_pass": "both",
+    "head_pca": [
+      512,
+      true
+    ],
+    "head_hub_ref": 8,
+    "head_k": 5,
+    "head_temp": 0.3,
+    "head_mix": 2.0,
+    "head_hub": 0.5,
+    "tta_flip_keep": 0.5,
+    "tta_keep": 0.3
+  },
+  "head_eval": {
+    "noknn": {
+      "head_fit": null
+    }
+  },
+  "runs": [
+    {
+      "name": "base_s910",
+      "seed": 910,
+      "set": {}
+    },
+    {
+      "name": "nb1_s910",
+      "seed": 910,
+      "set": {
+        "res_nobn": [
+          0
+        ]
+      }
+    },
+    {
+      "name": "nbr_s910",
+      "seed": 910,
+      "set": {
+        "res_nobn": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "name": "avg1_s910",
+      "seed": 910,
+      "set": {
+        "avg_pool": [
+          0
+        ]
+      }
+    },
+    {
+      "name": "late1_s910",
+      "seed": 910,
+      "set": {
+        "late_pool": [
+          0
+        ]
+      }
+    },
+    {
+      "name": "b3ceil_s910",
+      "seed": 910,
+      "set": {
+        "pool_ceil": [
+          2
+        ]
+      }
+    },
+    {
+      "name": "nb1_s911",
+      "seed": 911,
+      "set": {
+        "res_nobn": [
+          0
+        ]
+      }
+    },
+    {
+      "name": "nbr_s911",
+      "seed": 911,
+      "set": {
+        "res_nobn": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "name": "avg1_s911",
+      "seed": 911,
+      "set": {
+        "avg_pool": [
+          0
+        ]
+      }
+    },
+    {
+      "name": "late1_s911",
+      "seed": 911,
+      "set": {
+        "late_pool": [
+          0
+        ]
+      }
+    },
+    {
+      "name": "b3ceil_s911",
+      "seed": 911,
+      "set": {
+        "pool_ceil": [
+          2
+        ]
+      }
+    },
+    {
+      "name": "base_s911",
+      "seed": 911,
+      "set": {}
+    },
+    {
+      "name": "nbr_s912",
+      "seed": 912,
+      "set": {
+        "res_nobn": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "name": "avg1_s912",
+      "seed": 912,
+      "set": {
+        "avg_pool": [
+          0
+        ]
+      }
+    },
+    {
+      "name": "late1_s912",
+      "seed": 912,
+      "set": {
+        "late_pool": [
+          0
+        ]
+      }
+    },
+    {
+      "name": "b3ceil_s912",
+      "seed": 912,
+      "set": {
+        "pool_ceil": [
+          2
+        ]
+      }
+    },
+    {
+      "name": "base_s912",
+      "seed": 912,
+      "set": {}
+    },
+    {
+      "name": "nb1_s912",
+      "seed": 912,
+      "set": {
+        "res_nobn": [
+          0
+        ]
+      }
+    },
+    {
+      "name": "avg1_s913",
+      "seed": 913,
+      "set": {
+        "avg_pool": [
+          0
+        ]
+      }
+    },
+    {
+      "name": "late1_s913",
+      "seed": 913,
+      "set": {
+        "late_pool": [
+          0
+        ]
+      }
+    },
+    {
+      "name": "b3ceil_s913",
+      "seed": 913,
+      "set": {
+        "pool_ceil": [
+          2
+        ]
+      }
+    },
+    {
+      "name": "base_s913",
+      "seed": 913,
+      "set": {}
+    },
+    {
+      "name": "nb1_s913",
+      "seed": 913,
+      "set": {
+        "res_nobn": [
+          0
+        ]
+      }
+    },
+    {
+      "name": "nbr_s913",
+      "seed": 913,
+      "set": {
+        "res_nobn": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "name": "late1_s914",
+      "seed": 914,
+      "set": {
+        "late_pool": [
+          0
+        ]
+      }
+    },
+    {
+      "name": "b3ceil_s914",
+      "seed": 914,
+      "set": {
+        "pool_ceil": [
+          2
+        ]
+      }
+    },
+    {
+      "name": "base_s914",
+      "seed": 914,
+      "set": {}
+    },
+    {
+      "name": "nb1_s914",
+      "seed": 914,
+      "set": {
+        "res_nobn": [
+          0
+        ]
+      }
+    },
+    {
+      "name": "nbr_s914",
+      "seed": 914,
+      "set": {
+        "res_nobn": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "name": "avg1_s914",
+      "seed": 914,
+      "set": {
+        "avg_pool": [
+          0
+        ]
+      }
+    },
+    {
+      "name": "b3ceil_s915",
+      "seed": 915,
+      "set": {
+        "pool_ceil": [
+          2
+        ]
+      }
+    },
+    {
+      "name": "base_s915",
+      "seed": 915,
+      "set": {}
+    },
+    {
+      "name": "nb1_s915",
+      "seed": 915,
+      "set": {
+        "res_nobn": [
+          0
+        ]
+      }
+    },
+    {
+      "name": "nbr_s915",
+      "seed": 915,
+      "set": {
+        "res_nobn": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "name": "avg1_s915",
+      "seed": 915,
+      "set": {
+        "avg_pool": [
+          0
+        ]
+      }
+    },
+    {
+      "name": "late1_s915",
+      "seed": 915,
+      "set": {
+        "late_pool": [
+          0
+        ]
+      }
+    },
+    {
+      "name": "base_s916",
+      "seed": 916,
+      "set": {}
+    },
+    {
+      "name": "nb1_s916",
+      "seed": 916,
+      "set": {
+        "res_nobn": [
+          0
+        ]
+      }
+    },
+    {
+      "name": "nbr_s916",
+      "seed": 916,
+      "set": {
+        "res_nobn": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "name": "avg1_s916",
+      "seed": 916,
+      "set": {
+        "avg_pool": [
+          0
+        ]
+      }
+    },
+    {
+      "name": "late1_s916",
+      "seed": 916,
+      "set": {
+        "late_pool": [
+          0
+        ]
+      }
+    },
+    {
+      "name": "b3ceil_s916",
+      "seed": 916,
+      "set": {
+        "pool_ceil": [
+          2
+        ]
+      }
+    },
+    {
+      "name": "nb1_s917",
+      "seed": 917,
+      "set": {
+        "res_nobn": [
+          0
+        ]
+      }
+    },
+    {
+      "name": "nbr_s917",
+      "seed": 917,
+      "set": {
+        "res_nobn": [
+          0,
+          1,
+          2
+        ]
+      }
+    },
+    {
+      "name": "avg1_s917",
+      "seed": 917,
+      "set": {
+        "avg_pool": [
+          0
+        ]
+      }
+    },
+    {
+      "name": "late1_s917",
+      "seed": 917,
+      "set": {
+        "late_pool": [
+          0
+        ]
+      }
+    },
+    {
+      "name": "b3ceil_s917",
+      "seed": 917,
+      "set": {
+        "pool_ceil": [
+          2
+        ]
+      }
+    },
+    {
+      "name": "base_s917",
+      "seed": 917,
+      "set": {}
+    }
+  ]
+}

@@ -1,0 +1,339 @@
+{
+ "name": "r1",
+ "seed": 0,
+ "base": {
+  "model": "fast",
+  "epochs": 10,
+  "batch_size": 1000,
+  "num_workers": 0,
+  "widths": [
+   64,
+   256,
+   512
+  ],
+  "logit_scale": 0.2222,
+  "whiten": true,
+  "schedule": "linear_step",
+  "learning_rate": 1.465,
+  "weight_decay": 0.00133,
+  "momentum": 0.85,
+  "bias_lr_scale": 1.0,
+  "label_smoothing": 0.2,
+  "tta": 1,
+  "channels_last": true,
+  "amp": true,
+  "data": "gpu",
+  "lookahead": true,
+  "translate": 2
+ },
+ "runs": [
+  {
+   "name": "x1_pil_s0",
+   "seed": 0,
+   "set": {
+    "epochs": 20,
+    "batch_size": 256,
+    "num_workers": 2,
+    "widths": [
+     64,
+     128,
+     256
+    ],
+    "learning_rate": 0.1,
+    "weight_decay": 0.0005,
+    "amp": true,
+    "data": "pil",
+    "model": "simple",
+    "schedule": "cosine_epoch",
+    "channels_last": false,
+    "tta": 0,
+    "whiten": false,
+    "label_smoothing": 0.0,
+    "translate": 4,
+    "lookahead": false
+   },
+   "dump": true
+  },
+  {
+   "name": "x1_gpu_s0",
+   "seed": 0,
+   "set": {
+    "epochs": 20,
+    "batch_size": 256,
+    "num_workers": 0,
+    "widths": [
+     64,
+     128,
+     256
+    ],
+    "learning_rate": 0.1,
+    "weight_decay": 0.0005,
+    "amp": true,
+    "data": "gpu",
+    "model": "simple",
+    "schedule": "cosine_epoch",
+    "channels_last": false,
+    "tta": 0,
+    "whiten": false,
+    "label_smoothing": 0.0,
+    "translate": 4,
+    "lookahead": false
+   },
+   "dump": true
+  },
+  {
+   "name": "x1_pil_w4_s0",
+   "seed": 0,
+   "set": {
+    "epochs": 20,
+    "batch_size": 256,
+    "num_workers": 4,
+    "widths": [
+     64,
+     128,
+     256
+    ],
+    "learning_rate": 0.1,
+    "weight_decay": 0.0005,
+    "amp": true,
+    "data": "pil",
+    "model": "simple",
+    "schedule": "cosine_epoch",
+    "channels_last": false,
+    "tta": 0,
+    "whiten": false,
+    "label_smoothing": 0.0,
+    "translate": 4,
+    "lookahead": false
+   }
+  },
+  {
+   "name": "x2_w256_s0",
+   "seed": 0,
+   "set": {
+    "logit_scale": 0.1111,
+    "bias_lr_scale": 64.0,
+    "lookahead": false,
+    "translate": 4,
+    "widths": [
+     64,
+     256,
+     256
+    ]
+   },
+   "dump": true
+  },
+  {
+   "name": "x2_w384_s0",
+   "seed": 0,
+   "set": {
+    "logit_scale": 0.1111,
+    "bias_lr_scale": 64.0,
+    "lookahead": false,
+    "translate": 4,
+    "widths": [
+     64,
+     256,
+     384
+    ]
+   },
+   "dump": true
+  },
+  {
+   "name": "x2_w512_s0",
+   "seed": 0,
+   "set": {
+    "logit_scale": 0.1111,
+    "bias_lr_scale": 64.0,
+    "lookahead": false,
+    "translate": 4,
+    "widths": [
+     64,
+     256,
+     512
+    ]
+   },
+   "dump": true
+  },
+  {
+   "name": "x2_w768_s0",
+   "seed": 0,
+   "set": {
+    "logit_scale": 0.1111,
+    "bias_lr_scale": 64.0,
+    "lookahead": false,
+    "translate": 4,
+    "widths": [
+     64,
+     256,
+     768
+    ]
+   },
+   "dump": true
+  },
+  {
+   "name": "x3_frozen_s0",
+   "seed": 0,
+   "set": {
+    "bias_lr_scale": 64.0
+   },
+   "dump": true
+  },
+  {
+   "name": "x3_trainable_s0",
+   "seed": 0,
+   "set": {
+    "bias_lr_scale": 64.0,
+    "whiten_trainable": true
+   },
+   "dump": true
+  },
+  {
+   "name": "x3_none_s0",
+   "seed": 0,
+   "set": {
+    "bias_lr_scale": 64.0,
+    "whiten": false
+   },
+   "dump": true
+  }
+ ],
+ "extras": true,
+ "profile": {
+  "pil_w0": {
+   "epochs": 20,
+   "batch_size": 256,
+   "num_workers": 0,
+   "widths": [
+    64,
+    128,
+    256
+   ],
+   "learning_rate": 0.1,
+   "weight_decay": 0.0005,
+   "amp": true,
+   "data": "pil",
+   "model": "simple",
+   "schedule": "cosine_epoch",
+   "channels_last": false,
+   "tta": 0,
+   "whiten": false,
+   "label_smoothing": 0.0,
+   "translate": 4,
+   "lookahead": false
+  },
+  "pil_w2": {
+   "epochs": 20,
+   "batch_size": 256,
+   "num_workers": 2,
+   "widths": [
+    64,
+    128,
+    256
+   ],
+   "learning_rate": 0.1,
+   "weight_decay": 0.0005,
+   "amp": true,
+   "data": "pil",
+   "model": "simple",
+   "schedule": "cosine_epoch",
+   "channels_last": false,
+   "tta": 0,
+   "whiten": false,
+   "label_smoothing": 0.0,
+   "translate": 4,
+   "lookahead": false
+  },
+  "pil_w4": {
+   "epochs": 20,
+   "batch_size": 256,
+   "num_workers": 4,
+   "widths": [
+    64,
+    128,
+    256
+   ],
+   "learning_rate": 0.1,
+   "weight_decay": 0.0005,
+   "amp": true,
+   "data": "pil",
+   "model": "simple",
+   "schedule": "cosine_epoch",
+   "channels_last": false,
+   "tta": 0,
+   "whiten": false,
+   "label_smoothing": 0.0,
+   "translate": 4,
+   "lookahead": false
+  },
+  "simple_gpu": {
+   "epochs": 20,
+   "batch_size": 256,
+   "num_workers": 0,
+   "widths": [
+    64,
+    128,
+    256
+   ],
+   "learning_rate": 0.1,
+   "weight_decay": 0.0005,
+   "amp": true,
+   "data": "gpu",
+   "model": "simple",
+   "schedule": "cosine_epoch",
+   "channels_last": false,
+   "tta": 0,
+   "whiten": false,
+   "label_smoothing": 0.0,
+   "translate": 4,
+   "lookahead": false
+  }
+ },
+ "steps": {
+  "pil_w2": {
+   "epochs": 20,
+   "batch_size": 256,
+   "num_workers": 2,
+   "widths": [
+    64,
+    128,
+    256
+   ],
+   "learning_rate": 0.1,
+   "weight_decay": 0.0005,
+   "amp": true,
+   "data": "pil",
+   "model": "simple",
+   "schedule": "cosine_epoch",
+   "channels_last": false,
+   "tta": 0,
+   "whiten": false,
+   "label_smoothing": 0.0,
+   "translate": 4,
+   "lookahead": false
+  },
+  "simple_gpu": {
+   "epochs": 20,
+   "batch_size": 256,
+   "num_workers": 0,
+   "widths": [
+    64,
+    128,
+    256
+   ],
+   "learning_rate": 0.1,
+   "weight_decay": 0.0005,
+   "amp": true,
+   "data": "gpu",
+   "model": "simple",
+   "schedule": "cosine_epoch",
+   "channels_last": false,
+   "tta": 0,
+   "whiten": false,
+   "label_smoothing": 0.0,
+   "translate": 4,
+   "lookahead": false
+  },
+  "final": {}
+ }
+}

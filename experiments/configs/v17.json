@@ -1,0 +1,302 @@
+{
+ "name": "v17",
+ "seed": 0,
+ "base": {
+  "model": "fast",
+  "epochs": 10,
+  "batch_size": 1000,
+  "num_workers": 0,
+  "widths": [
+   64,
+   256,
+   512
+  ],
+  "logit_scale": 0.1389,
+  "whiten": true,
+  "schedule": "linear_step",
+  "learning_rate": 1.465,
+  "weight_decay": 0.00148,
+  "momentum": 0.85,
+  "bias_lr_scale": 32.0,
+  "label_smoothing": 0.25,
+  "tta": 2,
+  "channels_last": true,
+  "amp": true,
+  "data": "gpu",
+  "lookahead": true,
+  "translate": 2,
+  "depths": [
+   3,
+   3,
+   3
+  ],
+  "first_kernels": [
+   3,
+   3,
+   2
+  ],
+  "global_pool": "maxmean",
+  "bn_momentum": 0.5,
+  "pairs": [
+   [
+    [
+     1,
+     64
+    ],
+    [
+     1,
+     64
+    ]
+   ],
+   [
+    [
+     3,
+     192
+    ],
+    [
+     1,
+     256
+    ]
+   ],
+   [
+    [
+     3,
+     384
+    ],
+    [
+     3,
+     512
+    ]
+   ]
+  ],
+  "color_jitter": [
+   0.1,
+   0.2
+  ],
+  "prefetch": true,
+  "fused": true,
+  "whiten_count": 1000,
+  "whiten_stride": 45,
+  "freeze_early": [
+   0,
+   0.3
+  ],
+  "low_res": [
+   [
+    20,
+    0.15
+   ],
+   [
+    24,
+    0.5
+   ]
+  ],
+  "whiten_eps": 0.01
+ },
+ "runs": [
+  {
+   "name": "ref_s0",
+   "seed": 0,
+   "set": {}
+  },
+  {
+   "name": "warm35_s0",
+   "seed": 0,
+   "set": {
+    "lr_warm": 0.35
+   }
+  },
+  {
+   "name": "warm45_s0",
+   "seed": 0,
+   "set": {
+    "lr_warm": 0.45
+   }
+  },
+  {
+   "name": "bnm03_s0",
+   "seed": 0,
+   "set": {
+    "bn_momentum": 0.3
+   }
+  },
+  {
+   "name": "bnm07_s0",
+   "seed": 0,
+   "set": {
+    "bn_momentum": 0.7
+   }
+  },
+  {
+   "name": "mom080_s0",
+   "seed": 0,
+   "set": {
+    "momentum": 0.8
+   }
+  },
+  {
+   "name": "mom090_s0",
+   "seed": 0,
+   "set": {
+    "momentum": 0.9
+   }
+  },
+  {
+   "name": "eps1e3_s0",
+   "seed": 0,
+   "set": {
+    "bn_eps": 0.001
+   }
+  },
+  {
+   "name": "nodirac_s0",
+   "seed": 0,
+   "set": {
+    "dirac": false
+   }
+  },
+  {
+   "name": "tta_equal_s0",
+   "seed": 0,
+   "set": {
+    "tta_center": 0.3333333333333333
+   }
+  },
+  {
+   "name": "ref_s1",
+   "seed": 1,
+   "set": {}
+  },
+  {
+   "name": "warm35_s1",
+   "seed": 1,
+   "set": {
+    "lr_warm": 0.35
+   }
+  },
+  {
+   "name": "warm45_s1",
+   "seed": 1,
+   "set": {
+    "lr_warm": 0.45
+   }
+  },
+  {
+   "name": "bnm03_s1",
+   "seed": 1,
+   "set": {
+    "bn_momentum": 0.3
+   }
+  },
+  {
+   "name": "bnm07_s1",
+   "seed": 1,
+   "set": {
+    "bn_momentum": 0.7
+   }
+  },
+  {
+   "name": "mom080_s1",
+   "seed": 1,
+   "set": {
+    "momentum": 0.8
+   }
+  },
+  {
+   "name": "mom090_s1",
+   "seed": 1,
+   "set": {
+    "momentum": 0.9
+   }
+  },
+  {
+   "name": "eps1e3_s1",
+   "seed": 1,
+   "set": {
+    "bn_eps": 0.001
+   }
+  },
+  {
+   "name": "nodirac_s1",
+   "seed": 1,
+   "set": {
+    "dirac": false
+   }
+  },
+  {
+   "name": "tta_equal_s1",
+   "seed": 1,
+   "set": {
+    "tta_center": 0.3333333333333333
+   }
+  },
+  {
+   "name": "ref_s2",
+   "seed": 2,
+   "set": {}
+  },
+  {
+   "name": "warm35_s2",
+   "seed": 2,
+   "set": {
+    "lr_warm": 0.35
+   }
+  },
+  {
+   "name": "warm45_s2",
+   "seed": 2,
+   "set": {
+    "lr_warm": 0.45
+   }
+  },
+  {
+   "name": "bnm03_s2",
+   "seed": 2,
+   "set": {
+    "bn_momentum": 0.3
+   }
+  },
+  {
+   "name": "bnm07_s2",
+   "seed": 2,
+   "set": {
+    "bn_momentum": 0.7
+   }
+  },
+  {
+   "name": "mom080_s2",
+   "seed": 2,
+   "set": {
+    "momentum": 0.8
+   }
+  },
+  {
+   "name": "mom090_s2",
+   "seed": 2,
+   "set": {
+    "momentum": 0.9
+   }
+  },
+  {
+   "name": "eps1e3_s2",
+   "seed": 2,
+   "set": {
+    "bn_eps": 0.001
+   }
+  },
+  {
+   "name": "nodirac_s2",
+   "seed": 2,
+   "set": {
+    "dirac": false
+   }
+  },
+  {
+   "name": "tta_equal_s2",
+   "seed": 2,
+   "set": {
+    "tta_center": 0.3333333333333333
+   }
+  }
+ ]
+}

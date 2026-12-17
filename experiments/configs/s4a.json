@@ -1,0 +1,119 @@
+{
+ "name": "s4a",
+ "seed": 0,
+ "base": {
+  "model": "fast",
+  "epochs": 12,
+  "batch_size": 1000,
+  "num_workers": 0,
+  "widths": [
+   64,
+   256,
+   256
+  ],
+  "logit_scale": 0.1111,
+  "whiten": true,
+  "schedule": "linear_step",
+  "learning_rate": 1.465,
+  "weight_decay": 0.00133,
+  "momentum": 0.85,
+  "bias_lr_scale": 64.0,
+  "label_smoothing": 0.2,
+  "tta": 1,
+  "channels_last": true,
+  "amp": true,
+  "data": "gpu"
+ },
+ "runs": [
+  {
+   "name": "translate2",
+   "seed": 0,
+   "set": {
+    "translate": 2
+   }
+  },
+  {
+   "name": "smooth0.1",
+   "seed": 0,
+   "set": {
+    "label_smoothing": 0.1
+   }
+  },
+  {
+   "name": "smooth0",
+   "seed": 0,
+   "set": {
+    "label_smoothing": 0.0
+   }
+  },
+  {
+   "name": "logit_x2",
+   "seed": 0,
+   "set": {
+    "logit_scale": 0.2222
+   }
+  },
+  {
+   "name": "logit_half",
+   "seed": 0,
+   "set": {
+    "logit_scale": 0.0556
+   }
+  },
+  {
+   "name": "decay_x2",
+   "seed": 0,
+   "set": {
+    "weight_decay": 0.00266
+   }
+  },
+  {
+   "name": "decay_half",
+   "seed": 0,
+   "set": {
+    "weight_decay": 0.000665
+   }
+  },
+  {
+   "name": "bias_lr_1",
+   "seed": 0,
+   "set": {
+    "bias_lr_scale": 1.0
+   }
+  },
+  {
+   "name": "no_whiten",
+   "seed": 0,
+   "set": {
+    "whiten": false
+   }
+  },
+  {
+   "name": "no_tta",
+   "seed": 0,
+   "set": {
+    "tta": 0
+   }
+  },
+  {
+   "name": "lookahead",
+   "seed": 0,
+   "set": {
+    "lookahead": true
+   }
+  },
+  {
+   "name": "momentum0.9",
+   "seed": 0,
+   "set": {
+    "momentum": 0.9
+   }
+  },
+  {
+   "name": "repeat",
+   "seed": 0,
+   "set": {}
+  }
+ ],
+ "profile": {}
+}

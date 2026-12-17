@@ -1,0 +1,22 @@
+{
+  "name": "s0",
+  "seed": 0,
+  "base": {
+    "epochs": 20,
+    "batch_size": 256,
+    "num_workers": 2,
+    "widths": [64, 128, 256],
+    "learning_rate": 0.1,
+    "weight_decay": 0.0005,
+    "amp": true,
+    "data": "pil"
+  },
+  "runs": [
+    {"name": "gpu_path", "seed": 0, "set": {"data": "gpu", "num_workers": 0}},
+    {"name": "baseline_repeat", "seed": 0, "set": {}}
+  ],
+  "profile": {
+    "pil": {},
+    "gpu": {"data": "gpu", "num_workers": 0}
+  }
+}

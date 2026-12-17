@@ -1,0 +1,215 @@
+{
+ "name": "s1p",
+ "seed": 0,
+ "base": {
+  "model": "fast",
+  "epochs": 12,
+  "batch_size": 1000,
+  "num_workers": 0,
+  "widths": [
+   64,
+   256,
+   512
+  ],
+  "logit_scale": 0.1389,
+  "whiten": true,
+  "schedule": "linear_step",
+  "learning_rate": 1.465,
+  "weight_decay": 0.00148,
+  "momentum": 0.85,
+  "bias_lr_scale": 32.0,
+  "label_smoothing": 0.25,
+  "tta": 2,
+  "channels_last": true,
+  "amp": true,
+  "data": "gpu",
+  "lookahead": true,
+  "translate": 2,
+  "depths": [
+   3,
+   3,
+   3
+  ],
+  "first_kernels": [
+   3,
+   3,
+   2
+  ],
+  "global_pool": "maxmean",
+  "bn_momentum": 0.5,
+  "pairs": [
+   [
+    [
+     1,
+     64
+    ],
+    [
+     1,
+     64
+    ]
+   ],
+   [
+    [
+     3,
+     192
+    ],
+    [
+     1,
+     256
+    ]
+   ],
+   [
+    [
+     3,
+     384
+    ],
+    [
+     3,
+     512
+    ]
+   ]
+  ],
+  "color_jitter": [
+   0.1,
+   0.2
+  ],
+  "prefetch": true,
+  "fused": true,
+  "whiten_count": 1000,
+  "whiten_stride": 45,
+  "freeze_early": [
+   0,
+   0.25
+  ],
+  "low_res": [
+   [
+    20,
+    0.15
+   ],
+   [
+    24,
+    0.5
+   ]
+  ]
+ },
+ "runs": [
+  {
+   "name": "where_s0",
+   "seed": 0,
+   "set": {
+    "pool_impl": "where"
+   }
+  },
+  {
+   "name": "where_s1",
+   "seed": 1,
+   "set": {
+    "pool_impl": "where"
+   }
+  },
+  {
+   "name": "where_s2",
+   "seed": 2,
+   "set": {
+    "pool_impl": "where"
+   }
+  },
+  {
+   "name": "amax_s0",
+   "seed": 0,
+   "set": {
+    "pool_impl": "amax"
+   }
+  },
+  {
+   "name": "amax_s1",
+   "seed": 1,
+   "set": {
+    "pool_impl": "amax"
+   }
+  },
+  {
+   "name": "amax_s2",
+   "seed": 2,
+   "set": {
+    "pool_impl": "amax"
+   }
+  }
+ ],
+ "speed": {
+  "torch_32": {
+   "pool_impl": "torch",
+   "low_res": [
+    [
+     32,
+     1.0
+    ]
+   ],
+   "freeze_early": null
+  },
+  "amax_32": {
+   "pool_impl": "amax",
+   "low_res": [
+    [
+     32,
+     1.0
+    ]
+   ],
+   "freeze_early": null
+  },
+  "where_32": {
+   "pool_impl": "where",
+   "low_res": [
+    [
+     32,
+     1.0
+    ]
+   ],
+   "freeze_early": null
+  },
+  "torch_24": {
+   "pool_impl": "torch",
+   "low_res": [
+    [
+     24,
+     1.0
+    ]
+   ],
+   "freeze_early": null
+  },
+  "amax_24": {
+   "pool_impl": "amax",
+   "low_res": [
+    [
+     24,
+     1.0
+    ]
+   ],
+   "freeze_early": null
+  },
+  "where_24": {
+   "pool_impl": "where",
+   "low_res": [
+    [
+     24,
+     1.0
+    ]
+   ],
+   "freeze_early": null
+  },
+  "torch_32_again": {
+   "low_res": [
+    [
+     32,
+     1.0
+    ]
+   ],
+   "freeze_early": null
+  }
+ },
+ "ops": {
+  "where": {
+   "pool_impl": "where"
+  }
+ }
+}

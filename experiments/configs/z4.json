@@ -1,0 +1,173 @@
+{
+ "name": "z4",
+ "seed": 0,
+ "source": "final_cells.py",
+ "base": {
+  "epochs": 12,
+  "batch_size": 1000,
+  "num_workers": 0,
+  "amp": true,
+  "widths": [
+   64,
+   256,
+   512
+  ],
+  "pairs": [
+   [
+    [
+     1,
+     64
+    ],
+    [
+     1,
+     64
+    ]
+   ],
+   [
+    [
+     3,
+     192
+    ],
+    [
+     1,
+     256
+    ]
+   ],
+   [
+    [
+     3,
+     384
+    ],
+    [
+     3,
+     512
+    ]
+   ]
+  ],
+  "first_kernels": [
+   3,
+   3,
+   2
+  ],
+  "bn_momentum": 0.5,
+  "logit_scale": 0.1389,
+  "learning_rate": 2.1975000000000002,
+  "momentum": 0.85,
+  "weight_decay": 0.00148,
+  "bias_lr_scale": 16.0,
+  "label_smoothing": 0.25,
+  "translate": 2,
+  "color_jitter": [
+   0.1,
+   0.2
+  ],
+  "low_res": [
+   [
+    20,
+    0.15
+   ],
+   [
+    24,
+    0.5
+   ]
+  ],
+  "stem_bias_epochs": 3,
+  "whiten_count": 1000,
+  "whiten_stride": 45,
+  "knn_k": 5,
+  "knn_temperature": 0.3,
+  "knn_weight": 2.0,
+  "knn_hub": 0.5,
+  "tta_flip_share": 0.5,
+  "tta_shift_share": 0.3
+ },
+ "runs": [
+  {
+   "name": "e12_s1",
+   "seed": 1,
+   "set": {}
+  },
+  {
+   "name": "e12_s2",
+   "seed": 2,
+   "set": {}
+  },
+  {
+   "name": "e12_s3",
+   "seed": 3,
+   "set": {}
+  },
+  {
+   "name": "e12_s4",
+   "seed": 4,
+   "set": {}
+  },
+  {
+   "name": "e12_s5",
+   "seed": 5,
+   "set": {}
+  },
+  {
+   "name": "e12_s6",
+   "seed": 6,
+   "set": {}
+  },
+  {
+   "name": "e12_s7",
+   "seed": 7,
+   "set": {}
+  },
+  {
+   "name": "e12_s8",
+   "seed": 8,
+   "set": {}
+  },
+  {
+   "name": "e12_s9",
+   "seed": 9,
+   "set": {}
+  },
+  {
+   "name": "e12_lr1.5_s0",
+   "seed": 0,
+   "set": {
+    "learning_rate": 3.2962500000000006
+   }
+  },
+  {
+   "name": "e12_lr1.5_s1",
+   "seed": 1,
+   "set": {
+    "learning_rate": 3.2962500000000006
+   }
+  },
+  {
+   "name": "e12_lr1.5_s2",
+   "seed": 2,
+   "set": {
+    "learning_rate": 3.2962500000000006
+   }
+  },
+  {
+   "name": "e12_lr0.67_s0",
+   "seed": 0,
+   "set": {
+    "learning_rate": 1.4723250000000003
+   }
+  },
+  {
+   "name": "e12_lr0.67_s1",
+   "seed": 1,
+   "set": {
+    "learning_rate": 1.4723250000000003
+   }
+  },
+  {
+   "name": "e12_lr0.67_s2",
+   "seed": 2,
+   "set": {
+    "learning_rate": 1.4723250000000003
+   }
+  }
+ ]
+}

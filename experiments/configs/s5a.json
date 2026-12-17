@@ -1,0 +1,302 @@
+{
+ "name": "s5a",
+ "seed": 0,
+ "base": {
+  "model": "fast",
+  "epochs": 10,
+  "batch_size": 1000,
+  "num_workers": 0,
+  "widths": [
+   64,
+   256,
+   512
+  ],
+  "logit_scale": 0.2222,
+  "whiten": true,
+  "schedule": "linear_step",
+  "learning_rate": 1.465,
+  "weight_decay": 0.00133,
+  "momentum": 0.85,
+  "bias_lr_scale": 64.0,
+  "label_smoothing": 0.2,
+  "tta": 1,
+  "channels_last": true,
+  "amp": true,
+  "data": "gpu",
+  "lookahead": true,
+  "translate": 2
+ },
+ "runs": [
+  {
+   "name": "base_s1",
+   "seed": 1,
+   "set": {}
+  },
+  {
+   "name": "base_s2",
+   "seed": 2,
+   "set": {}
+  },
+  {
+   "name": "d223_s0",
+   "seed": 0,
+   "set": {
+    "depths": [
+     2,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "name": "d223_s1",
+   "seed": 1,
+   "set": {
+    "depths": [
+     2,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "name": "d223_s2",
+   "seed": 2,
+   "set": {
+    "depths": [
+     2,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "name": "d224_s0",
+   "seed": 0,
+   "set": {
+    "depths": [
+     2,
+     2,
+     4
+    ]
+   }
+  },
+  {
+   "name": "d224_s1",
+   "seed": 1,
+   "set": {
+    "depths": [
+     2,
+     2,
+     4
+    ]
+   }
+  },
+  {
+   "name": "d224_s2",
+   "seed": 2,
+   "set": {
+    "depths": [
+     2,
+     2,
+     4
+    ]
+   }
+  },
+  {
+   "name": "w384_d224_s0",
+   "seed": 0,
+   "set": {
+    "widths": [
+     64,
+     256,
+     384
+    ],
+    "depths": [
+     2,
+     2,
+     4
+    ]
+   }
+  },
+  {
+   "name": "w384_d224_s1",
+   "seed": 1,
+   "set": {
+    "widths": [
+     64,
+     256,
+     384
+    ],
+    "depths": [
+     2,
+     2,
+     4
+    ]
+   }
+  },
+  {
+   "name": "w384_d224_s2",
+   "seed": 2,
+   "set": {
+    "widths": [
+     64,
+     256,
+     384
+    ],
+    "depths": [
+     2,
+     2,
+     4
+    ]
+   }
+  },
+  {
+   "name": "w768_s0",
+   "seed": 0,
+   "set": {
+    "widths": [
+     64,
+     256,
+     768
+    ]
+   }
+  },
+  {
+   "name": "w768_s1",
+   "seed": 1,
+   "set": {
+    "widths": [
+     64,
+     256,
+     768
+    ]
+   }
+  },
+  {
+   "name": "w768_s2",
+   "seed": 2,
+   "set": {
+    "widths": [
+     64,
+     256,
+     768
+    ]
+   }
+  },
+  {
+   "name": "w768_d223_s0",
+   "seed": 0,
+   "set": {
+    "widths": [
+     64,
+     256,
+     768
+    ],
+    "depths": [
+     2,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "name": "w768_d223_s1",
+   "seed": 1,
+   "set": {
+    "widths": [
+     64,
+     256,
+     768
+    ],
+    "depths": [
+     2,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "name": "w768_d223_s2",
+   "seed": 2,
+   "set": {
+    "widths": [
+     64,
+     256,
+     768
+    ],
+    "depths": [
+     2,
+     2,
+     3
+    ]
+   }
+  },
+  {
+   "name": "e8_s0",
+   "seed": 0,
+   "set": {
+    "epochs": 8
+   }
+  },
+  {
+   "name": "e8_s1",
+   "seed": 1,
+   "set": {
+    "epochs": 8
+   }
+  },
+  {
+   "name": "e8_s2",
+   "seed": 2,
+   "set": {
+    "epochs": 8
+   }
+  },
+  {
+   "name": "repeat",
+   "seed": 0,
+   "set": {}
+  }
+ ],
+ "profile": {
+  "d223": {
+   "depths": [
+    2,
+    2,
+    3
+   ]
+  },
+  "d224": {
+   "depths": [
+    2,
+    2,
+    4
+   ]
+  },
+  "w384_d224": {
+   "widths": [
+    64,
+    256,
+    384
+   ],
+   "depths": [
+    2,
+    2,
+    4
+   ]
+  },
+  "w768_d223": {
+   "widths": [
+    64,
+    256,
+    768
+   ],
+   "depths": [
+    2,
+    2,
+    3
+   ]
+  }
+ }
+}

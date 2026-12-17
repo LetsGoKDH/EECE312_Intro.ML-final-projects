@@ -1,0 +1,2186 @@
+{
+ "name": "w1",
+ "seed": 0,
+ "base": {
+  "model": "fast",
+  "epochs": 10,
+  "batch_size": 1000,
+  "num_workers": 0,
+  "widths": [
+   64,
+   256,
+   512
+  ],
+  "logit_scale": 0.2222,
+  "whiten": true,
+  "schedule": "linear_step",
+  "learning_rate": 1.465,
+  "weight_decay": 0.00133,
+  "momentum": 0.85,
+  "bias_lr_scale": 1.0,
+  "label_smoothing": 0.2,
+  "tta": 1,
+  "channels_last": true,
+  "amp": true,
+  "data": "gpu",
+  "lookahead": true,
+  "translate": 2
+ },
+ "runs": [
+  {
+   "name": "n4_s0",
+   "seed": 0,
+   "set": {
+    "depths": [
+     3,
+     3,
+     3
+    ],
+    "first_kernels": [
+     3,
+     3,
+     2
+    ],
+    "global_pool": "maxmean",
+    "bn_momentum": 0.5,
+    "widths": [
+     64,
+     256,
+     512
+    ],
+    "pairs": [
+     [
+      [
+       1,
+       64
+      ],
+      [
+       1,
+       64
+      ]
+     ],
+     [
+      [
+       3,
+       192
+      ],
+      [
+       1,
+       256
+      ]
+     ],
+     [
+      [
+       3,
+       384
+      ],
+      [
+       3,
+       512
+      ]
+     ]
+    ],
+    "label_smoothing": 0.25,
+    "logit_scale": 0.1389,
+    "bias_lr_scale": 32.0,
+    "weight_decay": 0.00148,
+    "color_jitter": [
+     0.1,
+     0.2
+    ],
+    "prefetch": true,
+    "fused": true,
+    "whiten_count": 1000,
+    "whiten_stride": 45,
+    "epochs": 4,
+    "freeze_early": [
+     0,
+     0.75
+    ],
+    "low_res": [
+     [
+      20,
+      0.15
+     ],
+     [
+      24,
+      0.5
+     ]
+    ]
+   }
+  },
+  {
+   "name": "n4_s1",
+   "seed": 1,
+   "set": {
+    "depths": [
+     3,
+     3,
+     3
+    ],
+    "first_kernels": [
+     3,
+     3,
+     2
+    ],
+    "global_pool": "maxmean",
+    "bn_momentum": 0.5,
+    "widths": [
+     64,
+     256,
+     512
+    ],
+    "pairs": [
+     [
+      [
+       1,
+       64
+      ],
+      [
+       1,
+       64
+      ]
+     ],
+     [
+      [
+       3,
+       192
+      ],
+      [
+       1,
+       256
+      ]
+     ],
+     [
+      [
+       3,
+       384
+      ],
+      [
+       3,
+       512
+      ]
+     ]
+    ],
+    "label_smoothing": 0.25,
+    "logit_scale": 0.1389,
+    "bias_lr_scale": 32.0,
+    "weight_decay": 0.00148,
+    "color_jitter": [
+     0.1,
+     0.2
+    ],
+    "prefetch": true,
+    "fused": true,
+    "whiten_count": 1000,
+    "whiten_stride": 45,
+    "epochs": 4,
+    "freeze_early": [
+     0,
+     0.75
+    ],
+    "low_res": [
+     [
+      20,
+      0.15
+     ],
+     [
+      24,
+      0.5
+     ]
+    ]
+   }
+  },
+  {
+   "name": "n4_s2",
+   "seed": 2,
+   "set": {
+    "depths": [
+     3,
+     3,
+     3
+    ],
+    "first_kernels": [
+     3,
+     3,
+     2
+    ],
+    "global_pool": "maxmean",
+    "bn_momentum": 0.5,
+    "widths": [
+     64,
+     256,
+     512
+    ],
+    "pairs": [
+     [
+      [
+       1,
+       64
+      ],
+      [
+       1,
+       64
+      ]
+     ],
+     [
+      [
+       3,
+       192
+      ],
+      [
+       1,
+       256
+      ]
+     ],
+     [
+      [
+       3,
+       384
+      ],
+      [
+       3,
+       512
+      ]
+     ]
+    ],
+    "label_smoothing": 0.25,
+    "logit_scale": 0.1389,
+    "bias_lr_scale": 32.0,
+    "weight_decay": 0.00148,
+    "color_jitter": [
+     0.1,
+     0.2
+    ],
+    "prefetch": true,
+    "fused": true,
+    "whiten_count": 1000,
+    "whiten_stride": 45,
+    "epochs": 4,
+    "freeze_early": [
+     0,
+     0.75
+    ],
+    "low_res": [
+     [
+      20,
+      0.15
+     ],
+     [
+      24,
+      0.5
+     ]
+    ]
+   }
+  },
+  {
+   "name": "n6_s0",
+   "seed": 0,
+   "set": {
+    "depths": [
+     3,
+     3,
+     3
+    ],
+    "first_kernels": [
+     3,
+     3,
+     2
+    ],
+    "global_pool": "maxmean",
+    "bn_momentum": 0.5,
+    "widths": [
+     64,
+     256,
+     512
+    ],
+    "pairs": [
+     [
+      [
+       1,
+       64
+      ],
+      [
+       1,
+       64
+      ]
+     ],
+     [
+      [
+       3,
+       192
+      ],
+      [
+       1,
+       256
+      ]
+     ],
+     [
+      [
+       3,
+       384
+      ],
+      [
+       3,
+       512
+      ]
+     ]
+    ],
+    "label_smoothing": 0.25,
+    "logit_scale": 0.1389,
+    "bias_lr_scale": 32.0,
+    "weight_decay": 0.00148,
+    "color_jitter": [
+     0.1,
+     0.2
+    ],
+    "prefetch": true,
+    "fused": true,
+    "whiten_count": 1000,
+    "whiten_stride": 45,
+    "epochs": 6,
+    "freeze_early": [
+     0,
+     0.5
+    ],
+    "low_res": [
+     [
+      20,
+      0.15
+     ],
+     [
+      24,
+      0.5
+     ]
+    ]
+   }
+  },
+  {
+   "name": "n6_s1",
+   "seed": 1,
+   "set": {
+    "depths": [
+     3,
+     3,
+     3
+    ],
+    "first_kernels": [
+     3,
+     3,
+     2
+    ],
+    "global_pool": "maxmean",
+    "bn_momentum": 0.5,
+    "widths": [
+     64,
+     256,
+     512
+    ],
+    "pairs": [
+     [
+      [
+       1,
+       64
+      ],
+      [
+       1,
+       64
+      ]
+     ],
+     [
+      [
+       3,
+       192
+      ],
+      [
+       1,
+       256
+      ]
+     ],
+     [
+      [
+       3,
+       384
+      ],
+      [
+       3,
+       512
+      ]
+     ]
+    ],
+    "label_smoothing": 0.25,
+    "logit_scale": 0.1389,
+    "bias_lr_scale": 32.0,
+    "weight_decay": 0.00148,
+    "color_jitter": [
+     0.1,
+     0.2
+    ],
+    "prefetch": true,
+    "fused": true,
+    "whiten_count": 1000,
+    "whiten_stride": 45,
+    "epochs": 6,
+    "freeze_early": [
+     0,
+     0.5
+    ],
+    "low_res": [
+     [
+      20,
+      0.15
+     ],
+     [
+      24,
+      0.5
+     ]
+    ]
+   }
+  },
+  {
+   "name": "n6_s2",
+   "seed": 2,
+   "set": {
+    "depths": [
+     3,
+     3,
+     3
+    ],
+    "first_kernels": [
+     3,
+     3,
+     2
+    ],
+    "global_pool": "maxmean",
+    "bn_momentum": 0.5,
+    "widths": [
+     64,
+     256,
+     512
+    ],
+    "pairs": [
+     [
+      [
+       1,
+       64
+      ],
+      [
+       1,
+       64
+      ]
+     ],
+     [
+      [
+       3,
+       192
+      ],
+      [
+       1,
+       256
+      ]
+     ],
+     [
+      [
+       3,
+       384
+      ],
+      [
+       3,
+       512
+      ]
+     ]
+    ],
+    "label_smoothing": 0.25,
+    "logit_scale": 0.1389,
+    "bias_lr_scale": 32.0,
+    "weight_decay": 0.00148,
+    "color_jitter": [
+     0.1,
+     0.2
+    ],
+    "prefetch": true,
+    "fused": true,
+    "whiten_count": 1000,
+    "whiten_stride": 45,
+    "epochs": 6,
+    "freeze_early": [
+     0,
+     0.5
+    ],
+    "low_res": [
+     [
+      20,
+      0.15
+     ],
+     [
+      24,
+      0.5
+     ]
+    ]
+   }
+  },
+  {
+   "name": "n8_s0",
+   "seed": 0,
+   "set": {
+    "depths": [
+     3,
+     3,
+     3
+    ],
+    "first_kernels": [
+     3,
+     3,
+     2
+    ],
+    "global_pool": "maxmean",
+    "bn_momentum": 0.5,
+    "widths": [
+     64,
+     256,
+     512
+    ],
+    "pairs": [
+     [
+      [
+       1,
+       64
+      ],
+      [
+       1,
+       64
+      ]
+     ],
+     [
+      [
+       3,
+       192
+      ],
+      [
+       1,
+       256
+      ]
+     ],
+     [
+      [
+       3,
+       384
+      ],
+      [
+       3,
+       512
+      ]
+     ]
+    ],
+    "label_smoothing": 0.25,
+    "logit_scale": 0.1389,
+    "bias_lr_scale": 32.0,
+    "weight_decay": 0.00148,
+    "color_jitter": [
+     0.1,
+     0.2
+    ],
+    "prefetch": true,
+    "fused": true,
+    "whiten_count": 1000,
+    "whiten_stride": 45,
+    "epochs": 8,
+    "freeze_early": [
+     0,
+     0.375
+    ],
+    "low_res": [
+     [
+      20,
+      0.15
+     ],
+     [
+      24,
+      0.5
+     ]
+    ]
+   }
+  },
+  {
+   "name": "n8_s1",
+   "seed": 1,
+   "set": {
+    "depths": [
+     3,
+     3,
+     3
+    ],
+    "first_kernels": [
+     3,
+     3,
+     2
+    ],
+    "global_pool": "maxmean",
+    "bn_momentum": 0.5,
+    "widths": [
+     64,
+     256,
+     512
+    ],
+    "pairs": [
+     [
+      [
+       1,
+       64
+      ],
+      [
+       1,
+       64
+      ]
+     ],
+     [
+      [
+       3,
+       192
+      ],
+      [
+       1,
+       256
+      ]
+     ],
+     [
+      [
+       3,
+       384
+      ],
+      [
+       3,
+       512
+      ]
+     ]
+    ],
+    "label_smoothing": 0.25,
+    "logit_scale": 0.1389,
+    "bias_lr_scale": 32.0,
+    "weight_decay": 0.00148,
+    "color_jitter": [
+     0.1,
+     0.2
+    ],
+    "prefetch": true,
+    "fused": true,
+    "whiten_count": 1000,
+    "whiten_stride": 45,
+    "epochs": 8,
+    "freeze_early": [
+     0,
+     0.375
+    ],
+    "low_res": [
+     [
+      20,
+      0.15
+     ],
+     [
+      24,
+      0.5
+     ]
+    ]
+   }
+  },
+  {
+   "name": "n8_s2",
+   "seed": 2,
+   "set": {
+    "depths": [
+     3,
+     3,
+     3
+    ],
+    "first_kernels": [
+     3,
+     3,
+     2
+    ],
+    "global_pool": "maxmean",
+    "bn_momentum": 0.5,
+    "widths": [
+     64,
+     256,
+     512
+    ],
+    "pairs": [
+     [
+      [
+       1,
+       64
+      ],
+      [
+       1,
+       64
+      ]
+     ],
+     [
+      [
+       3,
+       192
+      ],
+      [
+       1,
+       256
+      ]
+     ],
+     [
+      [
+       3,
+       384
+      ],
+      [
+       3,
+       512
+      ]
+     ]
+    ],
+    "label_smoothing": 0.25,
+    "logit_scale": 0.1389,
+    "bias_lr_scale": 32.0,
+    "weight_decay": 0.00148,
+    "color_jitter": [
+     0.1,
+     0.2
+    ],
+    "prefetch": true,
+    "fused": true,
+    "whiten_count": 1000,
+    "whiten_stride": 45,
+    "epochs": 8,
+    "freeze_early": [
+     0,
+     0.375
+    ],
+    "low_res": [
+     [
+      20,
+      0.15
+     ],
+     [
+      24,
+      0.5
+     ]
+    ]
+   }
+  },
+  {
+   "name": "n10_s0",
+   "seed": 0,
+   "set": {
+    "depths": [
+     3,
+     3,
+     3
+    ],
+    "first_kernels": [
+     3,
+     3,
+     2
+    ],
+    "global_pool": "maxmean",
+    "bn_momentum": 0.5,
+    "widths": [
+     64,
+     256,
+     512
+    ],
+    "pairs": [
+     [
+      [
+       1,
+       64
+      ],
+      [
+       1,
+       64
+      ]
+     ],
+     [
+      [
+       3,
+       192
+      ],
+      [
+       1,
+       256
+      ]
+     ],
+     [
+      [
+       3,
+       384
+      ],
+      [
+       3,
+       512
+      ]
+     ]
+    ],
+    "label_smoothing": 0.25,
+    "logit_scale": 0.1389,
+    "bias_lr_scale": 32.0,
+    "weight_decay": 0.00148,
+    "color_jitter": [
+     0.1,
+     0.2
+    ],
+    "prefetch": true,
+    "fused": true,
+    "whiten_count": 1000,
+    "whiten_stride": 45,
+    "epochs": 10,
+    "freeze_early": [
+     0,
+     0.3
+    ],
+    "low_res": [
+     [
+      20,
+      0.15
+     ],
+     [
+      24,
+      0.5
+     ]
+    ]
+   }
+  },
+  {
+   "name": "n10_s1",
+   "seed": 1,
+   "set": {
+    "depths": [
+     3,
+     3,
+     3
+    ],
+    "first_kernels": [
+     3,
+     3,
+     2
+    ],
+    "global_pool": "maxmean",
+    "bn_momentum": 0.5,
+    "widths": [
+     64,
+     256,
+     512
+    ],
+    "pairs": [
+     [
+      [
+       1,
+       64
+      ],
+      [
+       1,
+       64
+      ]
+     ],
+     [
+      [
+       3,
+       192
+      ],
+      [
+       1,
+       256
+      ]
+     ],
+     [
+      [
+       3,
+       384
+      ],
+      [
+       3,
+       512
+      ]
+     ]
+    ],
+    "label_smoothing": 0.25,
+    "logit_scale": 0.1389,
+    "bias_lr_scale": 32.0,
+    "weight_decay": 0.00148,
+    "color_jitter": [
+     0.1,
+     0.2
+    ],
+    "prefetch": true,
+    "fused": true,
+    "whiten_count": 1000,
+    "whiten_stride": 45,
+    "epochs": 10,
+    "freeze_early": [
+     0,
+     0.3
+    ],
+    "low_res": [
+     [
+      20,
+      0.15
+     ],
+     [
+      24,
+      0.5
+     ]
+    ]
+   }
+  },
+  {
+   "name": "n10_s2",
+   "seed": 2,
+   "set": {
+    "depths": [
+     3,
+     3,
+     3
+    ],
+    "first_kernels": [
+     3,
+     3,
+     2
+    ],
+    "global_pool": "maxmean",
+    "bn_momentum": 0.5,
+    "widths": [
+     64,
+     256,
+     512
+    ],
+    "pairs": [
+     [
+      [
+       1,
+       64
+      ],
+      [
+       1,
+       64
+      ]
+     ],
+     [
+      [
+       3,
+       192
+      ],
+      [
+       1,
+       256
+      ]
+     ],
+     [
+      [
+       3,
+       384
+      ],
+      [
+       3,
+       512
+      ]
+     ]
+    ],
+    "label_smoothing": 0.25,
+    "logit_scale": 0.1389,
+    "bias_lr_scale": 32.0,
+    "weight_decay": 0.00148,
+    "color_jitter": [
+     0.1,
+     0.2
+    ],
+    "prefetch": true,
+    "fused": true,
+    "whiten_count": 1000,
+    "whiten_stride": 45,
+    "epochs": 10,
+    "freeze_early": [
+     0,
+     0.3
+    ],
+    "low_res": [
+     [
+      20,
+      0.15
+     ],
+     [
+      24,
+      0.5
+     ]
+    ]
+   }
+  },
+  {
+   "name": "n12_s0",
+   "seed": 0,
+   "set": {
+    "depths": [
+     3,
+     3,
+     3
+    ],
+    "first_kernels": [
+     3,
+     3,
+     2
+    ],
+    "global_pool": "maxmean",
+    "bn_momentum": 0.5,
+    "widths": [
+     64,
+     256,
+     512
+    ],
+    "pairs": [
+     [
+      [
+       1,
+       64
+      ],
+      [
+       1,
+       64
+      ]
+     ],
+     [
+      [
+       3,
+       192
+      ],
+      [
+       1,
+       256
+      ]
+     ],
+     [
+      [
+       3,
+       384
+      ],
+      [
+       3,
+       512
+      ]
+     ]
+    ],
+    "label_smoothing": 0.25,
+    "logit_scale": 0.1389,
+    "bias_lr_scale": 32.0,
+    "weight_decay": 0.00148,
+    "color_jitter": [
+     0.1,
+     0.2
+    ],
+    "prefetch": true,
+    "fused": true,
+    "whiten_count": 1000,
+    "whiten_stride": 45,
+    "epochs": 12,
+    "freeze_early": [
+     0,
+     0.25
+    ],
+    "low_res": [
+     [
+      20,
+      0.15
+     ],
+     [
+      24,
+      0.5
+     ]
+    ]
+   }
+  },
+  {
+   "name": "n12_s1",
+   "seed": 1,
+   "set": {
+    "depths": [
+     3,
+     3,
+     3
+    ],
+    "first_kernels": [
+     3,
+     3,
+     2
+    ],
+    "global_pool": "maxmean",
+    "bn_momentum": 0.5,
+    "widths": [
+     64,
+     256,
+     512
+    ],
+    "pairs": [
+     [
+      [
+       1,
+       64
+      ],
+      [
+       1,
+       64
+      ]
+     ],
+     [
+      [
+       3,
+       192
+      ],
+      [
+       1,
+       256
+      ]
+     ],
+     [
+      [
+       3,
+       384
+      ],
+      [
+       3,
+       512
+      ]
+     ]
+    ],
+    "label_smoothing": 0.25,
+    "logit_scale": 0.1389,
+    "bias_lr_scale": 32.0,
+    "weight_decay": 0.00148,
+    "color_jitter": [
+     0.1,
+     0.2
+    ],
+    "prefetch": true,
+    "fused": true,
+    "whiten_count": 1000,
+    "whiten_stride": 45,
+    "epochs": 12,
+    "freeze_early": [
+     0,
+     0.25
+    ],
+    "low_res": [
+     [
+      20,
+      0.15
+     ],
+     [
+      24,
+      0.5
+     ]
+    ]
+   }
+  },
+  {
+   "name": "n12_s2",
+   "seed": 2,
+   "set": {
+    "depths": [
+     3,
+     3,
+     3
+    ],
+    "first_kernels": [
+     3,
+     3,
+     2
+    ],
+    "global_pool": "maxmean",
+    "bn_momentum": 0.5,
+    "widths": [
+     64,
+     256,
+     512
+    ],
+    "pairs": [
+     [
+      [
+       1,
+       64
+      ],
+      [
+       1,
+       64
+      ]
+     ],
+     [
+      [
+       3,
+       192
+      ],
+      [
+       1,
+       256
+      ]
+     ],
+     [
+      [
+       3,
+       384
+      ],
+      [
+       3,
+       512
+      ]
+     ]
+    ],
+    "label_smoothing": 0.25,
+    "logit_scale": 0.1389,
+    "bias_lr_scale": 32.0,
+    "weight_decay": 0.00148,
+    "color_jitter": [
+     0.1,
+     0.2
+    ],
+    "prefetch": true,
+    "fused": true,
+    "whiten_count": 1000,
+    "whiten_stride": 45,
+    "epochs": 12,
+    "freeze_early": [
+     0,
+     0.25
+    ],
+    "low_res": [
+     [
+      20,
+      0.15
+     ],
+     [
+      24,
+      0.5
+     ]
+    ]
+   }
+  },
+  {
+   "name": "n8_tta2",
+   "seed": 0,
+   "set": {
+    "depths": [
+     3,
+     3,
+     3
+    ],
+    "first_kernels": [
+     3,
+     3,
+     2
+    ],
+    "global_pool": "maxmean",
+    "bn_momentum": 0.5,
+    "widths": [
+     64,
+     256,
+     512
+    ],
+    "pairs": [
+     [
+      [
+       1,
+       64
+      ],
+      [
+       1,
+       64
+      ]
+     ],
+     [
+      [
+       3,
+       192
+      ],
+      [
+       1,
+       256
+      ]
+     ],
+     [
+      [
+       3,
+       384
+      ],
+      [
+       3,
+       512
+      ]
+     ]
+    ],
+    "label_smoothing": 0.25,
+    "logit_scale": 0.1389,
+    "bias_lr_scale": 32.0,
+    "weight_decay": 0.00148,
+    "color_jitter": [
+     0.1,
+     0.2
+    ],
+    "prefetch": true,
+    "fused": true,
+    "whiten_count": 1000,
+    "whiten_stride": 45,
+    "epochs": 8,
+    "freeze_early": [
+     0,
+     0.375
+    ],
+    "low_res": [
+     [
+      20,
+      0.15
+     ],
+     [
+      24,
+      0.5
+     ]
+    ],
+    "tta": 2
+   }
+  },
+  {
+   "name": "n16_tta2",
+   "seed": 0,
+   "set": {
+    "depths": [
+     3,
+     3,
+     3
+    ],
+    "first_kernels": [
+     3,
+     3,
+     2
+    ],
+    "global_pool": "maxmean",
+    "bn_momentum": 0.5,
+    "widths": [
+     64,
+     256,
+     512
+    ],
+    "pairs": [
+     [
+      [
+       1,
+       64
+      ],
+      [
+       1,
+       64
+      ]
+     ],
+     [
+      [
+       3,
+       192
+      ],
+      [
+       1,
+       256
+      ]
+     ],
+     [
+      [
+       3,
+       384
+      ],
+      [
+       3,
+       512
+      ]
+     ]
+    ],
+    "label_smoothing": 0.25,
+    "logit_scale": 0.1389,
+    "bias_lr_scale": 32.0,
+    "weight_decay": 0.00148,
+    "color_jitter": [
+     0.1,
+     0.2
+    ],
+    "prefetch": true,
+    "fused": true,
+    "whiten_count": 1000,
+    "whiten_stride": 45,
+    "epochs": 16,
+    "freeze_early": [
+     0,
+     0.188
+    ],
+    "low_res": [
+     [
+      20,
+      0.15
+     ],
+     [
+      24,
+      0.5
+     ]
+    ],
+    "tta": 2
+   }
+  },
+  {
+   "name": "wide12_tta2",
+   "seed": 0,
+   "set": {
+    "depths": [
+     3,
+     3,
+     3
+    ],
+    "first_kernels": [
+     3,
+     3,
+     2
+    ],
+    "global_pool": "maxmean",
+    "bn_momentum": 0.5,
+    "widths": [
+     64,
+     256,
+     768
+    ],
+    "pairs": [
+     [
+      [
+       1,
+       64
+      ],
+      [
+       1,
+       64
+      ]
+     ],
+     [
+      [
+       3,
+       192
+      ],
+      [
+       1,
+       256
+      ]
+     ],
+     [
+      [
+       3,
+       512
+      ],
+      [
+       3,
+       768
+      ]
+     ]
+    ],
+    "label_smoothing": 0.25,
+    "logit_scale": 0.1389,
+    "bias_lr_scale": 32.0,
+    "weight_decay": 0.00148,
+    "color_jitter": [
+     0.1,
+     0.2
+    ],
+    "prefetch": true,
+    "fused": true,
+    "whiten_count": 1000,
+    "whiten_stride": 45,
+    "epochs": 12,
+    "freeze_early": [
+     0,
+     0.25
+    ],
+    "low_res": [
+     [
+      20,
+      0.15
+     ],
+     [
+      24,
+      0.5
+     ]
+    ],
+    "tta": 2
+   }
+  },
+  {
+   "name": "wide16_tta2",
+   "seed": 0,
+   "set": {
+    "depths": [
+     3,
+     3,
+     3
+    ],
+    "first_kernels": [
+     3,
+     3,
+     2
+    ],
+    "global_pool": "maxmean",
+    "bn_momentum": 0.5,
+    "widths": [
+     64,
+     256,
+     768
+    ],
+    "pairs": [
+     [
+      [
+       1,
+       64
+      ],
+      [
+       1,
+       64
+      ]
+     ],
+     [
+      [
+       3,
+       192
+      ],
+      [
+       1,
+       256
+      ]
+     ],
+     [
+      [
+       3,
+       512
+      ],
+      [
+       3,
+       768
+      ]
+     ]
+    ],
+    "label_smoothing": 0.25,
+    "logit_scale": 0.1389,
+    "bias_lr_scale": 32.0,
+    "weight_decay": 0.00148,
+    "color_jitter": [
+     0.1,
+     0.2
+    ],
+    "prefetch": true,
+    "fused": true,
+    "whiten_count": 1000,
+    "whiten_stride": 45,
+    "epochs": 16,
+    "freeze_early": [
+     0,
+     0.188
+    ],
+    "low_res": [
+     [
+      20,
+      0.15
+     ],
+     [
+      24,
+      0.5
+     ]
+    ],
+    "tta": 2
+   }
+  },
+  {
+   "name": "n8_flat",
+   "seed": 0,
+   "set": {
+    "depths": [
+     3,
+     3,
+     3
+    ],
+    "first_kernels": [
+     3,
+     3,
+     2
+    ],
+    "global_pool": "maxmean",
+    "bn_momentum": 0.5,
+    "widths": [
+     64,
+     256,
+     512
+    ],
+    "pairs": [
+     [
+      [
+       1,
+       64
+      ],
+      [
+       1,
+       64
+      ]
+     ],
+     [
+      [
+       3,
+       192
+      ],
+      [
+       1,
+       256
+      ]
+     ],
+     [
+      [
+       3,
+       384
+      ],
+      [
+       3,
+       512
+      ]
+     ]
+    ],
+    "label_smoothing": 0.25,
+    "logit_scale": 0.1389,
+    "bias_lr_scale": 32.0,
+    "weight_decay": 0.00148,
+    "color_jitter": [
+     0.1,
+     0.2
+    ],
+    "prefetch": true,
+    "fused": true,
+    "whiten_count": 1000,
+    "whiten_stride": 45,
+    "epochs": 8,
+    "freeze_early": [
+     0,
+     0.375
+    ],
+    "low_res": [
+     [
+      32,
+      0.0
+     ]
+    ]
+   }
+  },
+  {
+   "name": "n8_flat_compiled",
+   "seed": 0,
+   "set": {
+    "depths": [
+     3,
+     3,
+     3
+    ],
+    "first_kernels": [
+     3,
+     3,
+     2
+    ],
+    "global_pool": "maxmean",
+    "bn_momentum": 0.5,
+    "widths": [
+     64,
+     256,
+     512
+    ],
+    "pairs": [
+     [
+      [
+       1,
+       64
+      ],
+      [
+       1,
+       64
+      ]
+     ],
+     [
+      [
+       3,
+       192
+      ],
+      [
+       1,
+       256
+      ]
+     ],
+     [
+      [
+       3,
+       384
+      ],
+      [
+       3,
+       512
+      ]
+     ]
+    ],
+    "label_smoothing": 0.25,
+    "logit_scale": 0.1389,
+    "bias_lr_scale": 32.0,
+    "weight_decay": 0.00148,
+    "color_jitter": [
+     0.1,
+     0.2
+    ],
+    "prefetch": true,
+    "fused": true,
+    "whiten_count": 1000,
+    "whiten_stride": 45,
+    "epochs": 8,
+    "freeze_early": [
+     0,
+     0.375
+    ],
+    "low_res": [
+     [
+      32,
+      0.0
+     ]
+    ],
+    "compile": true
+   }
+  },
+  {
+   "name": "n8_compiled",
+   "seed": 0,
+   "set": {
+    "depths": [
+     3,
+     3,
+     3
+    ],
+    "first_kernels": [
+     3,
+     3,
+     2
+    ],
+    "global_pool": "maxmean",
+    "bn_momentum": 0.5,
+    "widths": [
+     64,
+     256,
+     512
+    ],
+    "pairs": [
+     [
+      [
+       1,
+       64
+      ],
+      [
+       1,
+       64
+      ]
+     ],
+     [
+      [
+       3,
+       192
+      ],
+      [
+       1,
+       256
+      ]
+     ],
+     [
+      [
+       3,
+       384
+      ],
+      [
+       3,
+       512
+      ]
+     ]
+    ],
+    "label_smoothing": 0.25,
+    "logit_scale": 0.1389,
+    "bias_lr_scale": 32.0,
+    "weight_decay": 0.00148,
+    "color_jitter": [
+     0.1,
+     0.2
+    ],
+    "prefetch": true,
+    "fused": true,
+    "whiten_count": 1000,
+    "whiten_stride": 45,
+    "epochs": 8,
+    "freeze_early": [
+     0,
+     0.375
+    ],
+    "low_res": [
+     [
+      20,
+      0.15
+     ],
+     [
+      24,
+      0.5
+     ]
+    ],
+    "compile": true
+   }
+  },
+  {
+   "name": "n8_dynamic",
+   "seed": 0,
+   "set": {
+    "depths": [
+     3,
+     3,
+     3
+    ],
+    "first_kernels": [
+     3,
+     3,
+     2
+    ],
+    "global_pool": "maxmean",
+    "bn_momentum": 0.5,
+    "widths": [
+     64,
+     256,
+     512
+    ],
+    "pairs": [
+     [
+      [
+       1,
+       64
+      ],
+      [
+       1,
+       64
+      ]
+     ],
+     [
+      [
+       3,
+       192
+      ],
+      [
+       1,
+       256
+      ]
+     ],
+     [
+      [
+       3,
+       384
+      ],
+      [
+       3,
+       512
+      ]
+     ]
+    ],
+    "label_smoothing": 0.25,
+    "logit_scale": 0.1389,
+    "bias_lr_scale": 32.0,
+    "weight_decay": 0.00148,
+    "color_jitter": [
+     0.1,
+     0.2
+    ],
+    "prefetch": true,
+    "fused": true,
+    "whiten_count": 1000,
+    "whiten_stride": 45,
+    "epochs": 8,
+    "freeze_early": [
+     0,
+     0.375
+    ],
+    "low_res": [
+     [
+      20,
+      0.15
+     ],
+     [
+      24,
+      0.5
+     ]
+    ],
+    "compile": "dynamic"
+   }
+  }
+ ],
+ "speed": {
+  "default": {},
+  "narrow": {
+   "depths": [
+    3,
+    3,
+    3
+   ],
+   "first_kernels": [
+    3,
+    3,
+    2
+   ],
+   "global_pool": "maxmean",
+   "bn_momentum": 0.5,
+   "widths": [
+    64,
+    256,
+    512
+   ],
+   "pairs": [
+    [
+     [
+      1,
+      64
+     ],
+     [
+      1,
+      64
+     ]
+    ],
+    [
+     [
+      3,
+      192
+     ],
+     [
+      1,
+      256
+     ]
+    ],
+    [
+     [
+      3,
+      384
+     ],
+     [
+      3,
+      512
+     ]
+    ]
+   ],
+   "label_smoothing": 0.25,
+   "logit_scale": 0.1389,
+   "bias_lr_scale": 32.0,
+   "weight_decay": 0.00148,
+   "color_jitter": [
+    0.1,
+    0.2
+   ],
+   "prefetch": true,
+   "fused": true,
+   "whiten_count": 1000,
+   "whiten_stride": 45
+  },
+  "narrow_20": {
+   "depths": [
+    3,
+    3,
+    3
+   ],
+   "first_kernels": [
+    3,
+    3,
+    2
+   ],
+   "global_pool": "maxmean",
+   "bn_momentum": 0.5,
+   "widths": [
+    64,
+    256,
+    512
+   ],
+   "pairs": [
+    [
+     [
+      1,
+      64
+     ],
+     [
+      1,
+      64
+     ]
+    ],
+    [
+     [
+      3,
+      192
+     ],
+     [
+      1,
+      256
+     ]
+    ],
+    [
+     [
+      3,
+      384
+     ],
+     [
+      3,
+      512
+     ]
+    ]
+   ],
+   "label_smoothing": 0.25,
+   "logit_scale": 0.1389,
+   "bias_lr_scale": 32.0,
+   "weight_decay": 0.00148,
+   "color_jitter": [
+    0.1,
+    0.2
+   ],
+   "prefetch": true,
+   "fused": true,
+   "whiten_count": 1000,
+   "whiten_stride": 45,
+   "low_res": [
+    [
+     20,
+     1.0
+    ]
+   ]
+  },
+  "narrow_24": {
+   "depths": [
+    3,
+    3,
+    3
+   ],
+   "first_kernels": [
+    3,
+    3,
+    2
+   ],
+   "global_pool": "maxmean",
+   "bn_momentum": 0.5,
+   "widths": [
+    64,
+    256,
+    512
+   ],
+   "pairs": [
+    [
+     [
+      1,
+      64
+     ],
+     [
+      1,
+      64
+     ]
+    ],
+    [
+     [
+      3,
+      192
+     ],
+     [
+      1,
+      256
+     ]
+    ],
+    [
+     [
+      3,
+      384
+     ],
+     [
+      3,
+      512
+     ]
+    ]
+   ],
+   "label_smoothing": 0.25,
+   "logit_scale": 0.1389,
+   "bias_lr_scale": 32.0,
+   "weight_decay": 0.00148,
+   "color_jitter": [
+    0.1,
+    0.2
+   ],
+   "prefetch": true,
+   "fused": true,
+   "whiten_count": 1000,
+   "whiten_stride": 45,
+   "low_res": [
+    [
+     24,
+     1.0
+    ]
+   ]
+  },
+  "default_again": {}
+ },
+ "ops": {
+  "narrow": {
+   "depths": [
+    3,
+    3,
+    3
+   ],
+   "first_kernels": [
+    3,
+    3,
+    2
+   ],
+   "global_pool": "maxmean",
+   "bn_momentum": 0.5,
+   "widths": [
+    64,
+    256,
+    512
+   ],
+   "pairs": [
+    [
+     [
+      1,
+      64
+     ],
+     [
+      1,
+      64
+     ]
+    ],
+    [
+     [
+      3,
+      192
+     ],
+     [
+      1,
+      256
+     ]
+    ],
+    [
+     [
+      3,
+      384
+     ],
+     [
+      3,
+      512
+     ]
+    ]
+   ],
+   "label_smoothing": 0.25,
+   "logit_scale": 0.1389,
+   "bias_lr_scale": 32.0,
+   "weight_decay": 0.00148,
+   "color_jitter": [
+    0.1,
+    0.2
+   ],
+   "prefetch": true,
+   "fused": true,
+   "whiten_count": 1000,
+   "whiten_stride": 45
+  }
+ }
+}
