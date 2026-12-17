@@ -1,6 +1,6 @@
 # CIFAR-100 in 30 seconds on one T4
 
-Final project for EECE312 Introduction to Machine Learning (POSTECH, 2026). The task: train a CIFAR-100 classifier from scratch on a single Kaggle T4, as accurate **and** as fast as possible. Training and the prediction of the test set both count as time.
+Final project for EECE312 Introduction to Machine Learning (POSTECH, 2026). The task: train a CIFAR-100 classifier from scratch on a single Kaggle T4, as accurate **and** as fast as possible.
 
 | | Validation accuracy | Time | Runs |
 |---|---|---|---|
@@ -11,10 +11,9 @@ That is +10.5 percentage points (pp) in about 1/7 of the time. The submitted run
 
 <img src="figures/path.png" width="620" alt="Validation accuracy against time for each version, from the baseline to the final recipe">
 
-No pretrained weights, no extra data.
-
 ## Contents
 
+- [The task and its rules](#the-task-and-its-rules)
 - [How it works](#how-it-works)
 - [What each experiment gained](#what-each-experiment-gained)
 - [Experiment 1: the GPU was waiting for data](#experiment-1-the-gpu-was-waiting-for-data)
@@ -27,6 +26,26 @@ No pretrained weights, no extra data.
 - [How far this was verified](#how-far-this-was-verified)
 - [Run it](#run-it)
 - [Full experiment log](experiments/README.md) (about 100 comparisons)
+
+## The task and its rules
+
+| | |
+|---|---|
+| Hardware | One NVIDIA T4 on Kaggle, preinstalled packages only |
+| Limits | At least 50% accuracy on the private test images and at most 300 s. Missing either one gives zero points for both accuracy and speed |
+| Score | Accuracy and speed count equally, each measured against the best student |
+| From scratch | No pretrained models, no external or generated data, nothing learned in an earlier run |
+| Data | Fixed split: 45,000 training, 5,000 validation (50 per class), 10,000 test. Settings are chosen on the validation images only |
+| Counted as time | Anything fitted to the training data, all training including loading and augmentation, and the test predictions |
+| Not counted | Download, first loading of the data, random initialization, warm-up, validation |
+| Fixed code | Data split, seeds, timing and evaluation could not be changed |
+| Final grading | Average of three runs by the course staff with undisclosed seeds |
+
+What this meant for the design:
+
+- The whitening filters, the stored kNN features and the extra test-time predictions all cost time. So the filters are computed from 1,000 images, and only uncertain images are predicted again.
+- One failed run out of three would lose both scores. So the recipe was run on many seeds and with a wrong learning rate before it was used.
+- Accuracy and time have to be traded against each other. 1 pp was taken to be worth 9 s, from the scoring formula and a guess of the best results in the class (75–85% accuracy, 3–30 s). A change that costs more time than that was dropped.
 
 ## How it works
 
@@ -148,7 +167,7 @@ One center per class gives +0.06 pp, 64 give +0.74, all 900 stored features give
 | 24 epochs | +1.44 pp (1 seed) | +31 s |
 | Last block 768 wide | +0.39 pp (se 0.32) | +8.7 s |
 
-Up to 12 epochs, one more pp costs about 7 s. After that it costs 15 s or more, and the accuracy stops near 78.6–78.9% even with 70 epochs. Without a time limit, a larger network with 48 epochs reached 79.75 ± 0.27% in 251 s.
+The dashed line is the 9 s per pp from [the rules](#the-task-and-its-rules). Up to 12 epochs, one more pp costs about 7 s. After that it costs 15 s or more, and the accuracy stops near 78.6–78.9% even with 70 epochs. Without a time limit, a larger network with 48 epochs reached 79.75 ± 0.27% in 251 s.
 
 <img src="figures/final_time.png" width="760" alt="The 30.1 seconds split into first layer, epochs 1 to 6, 7 to 11, epoch 12 with kNN, and prediction">
 
@@ -232,8 +251,6 @@ results/          all recorded runs as CSV, and the script that prints means and
 figures/          figures of this page
 tests/            checks that run without a GPU
 ```
-
-45,000 images are used for training and 5,000 (50 per class) for validation. Time is measured from the computation of the first layer to the last test prediction; loading the data, warming up the GPU and validation are outside.
 
 ## Credits
 
